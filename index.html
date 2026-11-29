@@ -185,9 +185,12 @@
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2">
                     <span class="px-2.5 py-0.5 rounded-full bg-[#4caf50] text-white font-extrabold text-[10.5px] tracking-wide">🌐 CHẾ ĐỘ WEB CÔNG KHAI</span>
-                    <span class="text-slate-300 hidden md:inline">Giao diện khách hàng & thương lái nhìn thấy (Ẩn 100% chi phí, giá vốn & sổ quỹ nội bộ).</span>
+                    <span class="text-slate-300 hidden xl:inline">Giao diện khách hàng & thương lái nhìn thấy (Ẩn 100% chi phí, giá vốn & sổ quỹ nội bộ).</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
+                    <button id="owner-cms-shortcut-btn" type="button" onclick="openCmsFromPublicPreview()" class="px-3 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-100 font-extrabold transition">
+                        🎨 Sửa Giao diện / Đăng Bài
+                    </button>
                     <button id="owner-survey-req-btn" type="button" onclick="openAdminSurveyRequestsModal()" class="px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-emerald-200 font-bold">
                         🤝 Phiếu Khách ĐK (<span id="owner-survey-req-count">0</span>)
                     </button>
@@ -202,38 +205,39 @@
 
         <!-- THANH ĐIỀU HƯỚNG CHÍNH (STICKY GLASS NAVBAR CHUẨN AGENCY) -->
         <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-100 shadow-2xs">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 md:h-[72px] flex items-center justify-between gap-2 sm:gap-3">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 md:h-[72px] flex items-center justify-between gap-2">
                 <!-- Logo thương hiệu -->
-                <button type="button" onclick="switchPublicWebTab('HOME')" class="flex items-center gap-2 sm:gap-3 text-left group min-w-0 shrink-0">
+                <button type="button" onclick="switchPublicWebTab('HOME')" class="flex items-center gap-2 sm:gap-2.5 text-left group min-w-0 shrink-0">
                     <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#4caf50] group-hover:bg-[#2e7d32] transition-colors flex items-center justify-center text-white shadow-lg shadow-[#4caf50]/30 shrink-0">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                     </div>
                     <div class="leading-tight">
-                        <div class="text-[15px] sm:text-lg md:text-xl font-extrabold tracking-tight text-[#2e7d32] whitespace-nowrap">
+                        <div class="text-[15px] sm:text-lg font-extrabold tracking-tight text-[#2e7d32] whitespace-nowrap">
                             GIA HUY <span class="text-[#4caf50]">FARM</span>
                         </div>
                         <div class="text-[10.5px] font-semibold text-slate-400 hidden sm:block">Kông Chro • Gia Lai</div>
                     </div>
                 </button>
 
-                <!-- Menu Desktop 5 Chuyên mục -->
-                <nav class="hidden lg:flex items-center gap-1 text-[13px] xl:text-[13.5px] font-bold">
-                    <button type="button" id="pub-nav-HOME" onclick="switchPublicWebTab('HOME')" class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-xl text-[#2e7d32] bg-[#f1f8e9] transition">Trang chủ</button>
-                    <button type="button" id="pub-nav-GARDENS" onclick="switchPublicWebTab('GARDENS')" class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 transition">Khảo sát & Hồ sơ Vườn</button>
-                    <button type="button" id="pub-nav-DIARY" onclick="switchPublicWebTab('DIARY')" class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 transition">Nhật ký Canh tác</button>
-                    <button type="button" id="pub-nav-TRACE" onclick="switchPublicWebTab('TRACE')" class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 transition">Truy xuất QR</button>
-                    <button type="button" id="pub-nav-SHOP" onclick="switchPublicWebTab('SHOP')" class="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 transition">Cửa hàng Nông sản</button>
+                <!-- Menu Desktop 6 Chuyên mục (cân đối 0% tràn ngang ở 1024px - 1440px+) -->
+                <nav class="hidden lg:flex items-center gap-0.5 text-[12px] xl:text-[12.5px] font-bold">
+                    <button type="button" id="pub-nav-HOME" onclick="switchPublicWebTab('HOME')" class="whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-xl text-[#2e7d32] bg-[#f1f8e9] transition">Trang chủ</button>
+                    <button type="button" id="pub-nav-GARDENS" onclick="switchPublicWebTab('GARDENS')" class="whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 transition">Khảo sát Vườn</button>
+                    <button type="button" id="pub-nav-DIARY" onclick="switchPublicWebTab('DIARY')" class="whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 transition">Nhật ký Canh tác</button>
+                    <button type="button" id="pub-nav-POSTS" onclick="switchPublicWebTab('POSTS')" class="whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 transition">Bài viết & Mùa vụ</button>
+                    <button type="button" id="pub-nav-TRACE" onclick="switchPublicWebTab('TRACE')" class="whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 transition">Truy xuất QR</button>
+                    <button type="button" id="pub-nav-SHOP" onclick="switchPublicWebTab('SHOP')" class="whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 transition">Cửa hàng Nông sản</button>
                 </nav>
 
                 <!-- Cụm nút hành động bên phải -->
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <button type="button" id="pub-header-cart-btn" onclick="handleHeaderCartClick()" class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-[#f1f8e9] text-slate-700 hover:text-[#2e7d32] text-xs font-bold transition" title="Giỏ hàng nông sản">
                         <span>🛒</span>
-                        <span class="hidden xl:inline">Giỏ hàng</span>
+                        <span class="hidden 2xl:inline">Giỏ hàng</span>
                         <span id="pub-header-cart-count" class="hidden px-1.5 py-0.5 rounded-full bg-[#ec5b13] text-white text-[10px] font-extrabold leading-none">0</span>
                     </button>
-                    <a id="pub-shop-zalo-link" href="https://zalo.me/0977384468" target="_blank" rel="noopener" class="whitespace-nowrap px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#4caf50] hover:bg-[#2e7d32] text-white text-xs font-extrabold inline-flex items-center gap-1 sm:gap-1.5 shadow-md shadow-[#4caf50]/25 transition">
-                        <span>💬</span><span>Zalo<span class="hidden sm:inline"> Nhà Vườn</span></span>
+                    <a id="pub-shop-zalo-link" href="https://zalo.me/0977384468" target="_blank" rel="noopener" class="whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-full bg-[#4caf50] hover:bg-[#2e7d32] text-white text-xs font-extrabold inline-flex items-center gap-1 shadow-md shadow-[#4caf50]/25 transition">
+                        <span>💬</span><span>Zalo<span class="hidden 2xl:inline"> Nhà Vườn</span></span>
                     </a>
                     <button id="pub-web-login-btn" type="button" onclick="openOwnerLoginFromPublicWeb()" class="whitespace-nowrap px-2.5 sm:px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 text-xs font-bold transition" title="Đăng nhập Quản trị Nội bộ">
                         🔐 <span class="hidden sm:inline">Quản trị</span>
@@ -245,21 +249,22 @@
             </div>
 
             <!-- Thanh điều hướng cuộn ngang gọn mượt trên Mobile / Tablet -->
-            <div class="lg:hidden border-t border-slate-100 bg-white/95 px-3 py-2 flex items-center gap-1.5 overflow-x-auto pub-no-scrollbar text-xs font-bold">
+            <div class="lg:hidden border-t border-slate-100 bg-white/95 px-3 py-2 flex items-center gap-1.5 overflow-x-auto max-w-full pub-no-scrollbar text-xs font-bold">
                 <button type="button" id="pub-mnav-HOME" onclick="switchPublicWebTab('HOME')" class="shrink-0 px-3 py-1.5 rounded-full bg-[#4caf50] text-white">🏡 Trang chủ</button>
                 <button type="button" id="pub-mnav-GARDENS" onclick="switchPublicWebTab('GARDENS')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">🌱 Khảo sát Vườn</button>
                 <button type="button" id="pub-mnav-DIARY" onclick="switchPublicWebTab('DIARY')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">📔 Nhật ký</button>
+                <button type="button" id="pub-mnav-POSTS" onclick="switchPublicWebTab('POSTS')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">📰 Bài viết & Mùa vụ</button>
                 <button type="button" id="pub-mnav-TRACE" onclick="switchPublicWebTab('TRACE')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">🏷️ Tra cứu QR</button>
                 <button type="button" id="pub-mnav-SHOP" onclick="switchPublicWebTab('SHOP')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">🛍️ Nông sản</button>
             </div>
         </header>
 
-        <!-- VÙNG NỘI DUNG CHÍNH 5 CHUYÊN MỤC -->
+        <!-- VÙNG NỘI DUNG CHÍNH 6 CHUYÊN MỤC -->
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
 
             <!-- ================= TAB 1: TRANG CHỦ / TỔNG QUAN SINH THÁI (HOME) ================= -->
             <section id="pub-pane-HOME" class="space-y-12">
-                <!-- HERO BANNER RỪNG XANH TÂY NGUYÊN -->
+                <!-- HERO BANNER RỪNG XANH TÂY NGUYÊN (TÙY BIẾN 100% TỪ ADMIN CMS) -->
                 <div class="pub-hero-forest rounded-[28px] p-6 sm:p-9 lg:p-11 text-white shadow-2xl shadow-emerald-950/15 relative overflow-hidden">
                     <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#4caf50]/20 blur-[100px] pointer-events-none"></div>
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
@@ -267,16 +272,17 @@
                         <div class="lg:col-span-7 space-y-5">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span id="shop-sync-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#4caf50]/20 border border-[#4caf50]/40 text-[#86efac] text-[11px] font-extrabold uppercase tracking-wider">
-                                    <span class="w-2 h-2 rounded-full bg-[#4caf50] animate-pulse"></span>
-                                    TRỰC TUYẾN 24/7 • NHẬT KÝ & KHẢO SÁT THỰC ĐỊA
+                                    <span class="w-2 h-2 rounded-full bg-[#4caf50] animate-pulse shrink-0"></span>
+                                    <span id="pub-hero-eyebrow-text">TRỰC TUYẾN 24/7 • NHẬT KÝ & KHẢO SÁT THỰC ĐỊA</span>
                                 </span>
                             </div>
 
                             <div class="space-y-2.5">
                                 <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] text-white">
-                                    Nông sản tử tế từ vùng đất đỏ Bazan
-                                    <span class="text-[#86efac] block sm:inline">Kông Chro — Gia Lai.</span>
+                                    <span id="pub-hero-title-main">Nông sản tử tế từ vùng đất đỏ Bazan</span>
+                                    <span id="pub-hero-highlight" class="text-[#86efac] block sm:inline">Kông Chro — Gia Lai.</span>
                                 </h1>
+                                <p id="pub-hero-subtitle" class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed max-w-2xl">Hệ sinh thái canh tác hướng Hữu cơ - Sinh học minh bạch 100% hồ sơ khảo sát thổ nhưỡng, nhật ký chăm sóc điện tử và truy xuất mã QR trực tiếp từ trang trại.</p>
                                 <div class="pt-1 space-y-1">
                                     <div class="flex flex-wrap items-center gap-2 text-sm font-bold text-emerald-100">
                                         <span>🌱 Đơn vị canh tác:</span>
@@ -287,15 +293,15 @@
                                 </div>
                             </div>
 
-                            <div class="flex flex-wrap items-center gap-3 pt-1">
-                                <button type="button" onclick="switchPublicWebTab('GARDENS')" class="px-5 py-3 rounded-2xl bg-[#4caf50] hover:bg-[#2e7d32] text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-[#4caf50]/30 inline-flex items-center gap-2 transition">
+                            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                                <button type="button" onclick="switchPublicWebTab('GARDENS')" class="px-4 py-3 rounded-2xl bg-[#4caf50] hover:bg-[#2e7d32] text-white text-xs sm:text-[13px] font-extrabold shadow-lg shadow-[#4caf50]/30 inline-flex items-center gap-1.5 transition">
                                     <span>🌱</span><span>Khảo sát & Hồ sơ Vườn</span>
                                 </button>
-                                <button type="button" onclick="switchPublicWebTab('SHOP')" class="px-5 py-3 rounded-2xl bg-white hover:bg-[#f1f8e9] text-slate-900 text-xs sm:text-sm font-extrabold shadow-md inline-flex items-center gap-2 transition">
+                                <button type="button" onclick="switchPublicWebTab('SHOP')" class="px-4 py-3 rounded-2xl bg-white hover:bg-[#f1f8e9] text-slate-900 text-xs sm:text-[13px] font-extrabold shadow-md inline-flex items-center gap-1.5 transition">
                                     <span>🛍️</span><span>Đặt Mua Nông Sản Tươi</span>
                                 </button>
-                                <button type="button" onclick="openPublicSurveyRequestModal('')" class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition">
-                                    <span>🤝</span><span>Đăng ký Bao tiêu / Thăm vườn</span>
+                                <button type="button" onclick="switchPublicWebTab('POSTS')" class="px-3.5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-[13px] font-bold inline-flex items-center gap-1.5 transition">
+                                    <span>📰</span><span>Câu chuyện & Mùa vụ</span>
                                 </button>
                             </div>
 
@@ -307,21 +313,21 @@
                         <div class="lg:col-span-5">
                             <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-3.5 shadow-2xl space-y-3 relative">
                                 <div class="aspect-[16/10] rounded-2xl overflow-hidden relative bg-slate-800">
-                                    <img src="assets/vietnam-coffee-farm.jpg" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" onclick="openLightbox('assets/vietnam-coffee-farm.jpg', 'Vùng đất đỏ Bazan xen canh Sầu riêng & Cà phê tại Tây Nguyên')" alt="Đồi nông trại đất đỏ Bazan Gia Huy Farm" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500">
+                                    <img id="pub-hero-main-img" src="assets/vietnam-coffee-farm.jpg" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" onclick="openLightbox(this.src, document.getElementById('pub-hero-caption-text')?.textContent || 'Gia Huy Farm')" alt="Đồi nông trại đất đỏ Bazan Gia Huy Farm" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500">
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
-                                    <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-bold text-[#86efac] border border-white/15">
+                                    <div id="pub-hero-loc-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-bold text-[#86efac] border border-white/15 max-w-[85%] truncate">
                                         📍 Độ cao ~520m • Đất đỏ Bazan Kông Chro
                                     </div>
                                     <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 text-white">
-                                        <div>
-                                            <div class="text-[10.5px] uppercase tracking-wider text-emerald-200 font-bold">Vùng nguyên liệu sinh thái</div>
-                                            <div class="text-sm font-extrabold">Xen canh Cây ăn trái & Cà phê Chín Đỏ</div>
+                                        <div class="min-w-0">
+                                            <div id="pub-hero-caption-tag" class="text-[10.5px] uppercase tracking-wider text-emerald-200 font-bold truncate">Vùng nguyên liệu sinh thái</div>
+                                            <div id="pub-hero-caption-text" class="text-sm font-extrabold truncate">Xen canh Cây ăn trái & Cà phê Chín Đỏ</div>
                                         </div>
                                         <span class="px-2.5 py-1 rounded-lg bg-[#4caf50] text-white text-[10.5px] font-extrabold shrink-0">✓ PHI An toàn</span>
                                     </div>
                                 </div>
 
-                                <div class="grid grid-cols-3 gap-2.5">
+                                <div id="pub-hero-thumb-cards" class="grid grid-cols-3 gap-2.5">
                                     <div onclick="switchPublicWebTab('GARDENS')" class="cursor-pointer group rounded-xl overflow-hidden relative aspect-[4/3] bg-slate-800 border border-white/10">
                                         <img src="assets/durian-tree.jpg" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="Sầu riêng Dona" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                                         <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-1.5 text-[10px] font-bold text-white truncate">🍈 Sầu riêng Dona</div>
@@ -340,14 +346,14 @@
                     </div>
                 </div>
 
-                <!-- 4 TRỤ CỘT SINH THÁI & MINH BẠCH (INSPIRED BY AGRITRACE EDITORIAL CARDS) -->
+                <!-- 4 TRỤ CỘT SINH THÁI & MINH BẠCH (TÙY BIẾN 100% TỪ ADMIN CMS) -->
                 <div class="space-y-5">
                     <div class="text-center max-w-2xl mx-auto space-y-1.5">
-                        <div class="text-xs font-extrabold uppercase tracking-widest text-[#4caf50]">TIÊU CHUẨN CANH TÁC TỬ TẾ</div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Minh bạch từ Gốc Vườn đến Bàn Ăn</h2>
-                        <p class="text-xs sm:text-sm text-slate-500">Mỗi khu vườn tại Gia Huy Farm đều được hồ sơ hóa điều kiện thổ nhưỡng, nhật ký dinh dưỡng hữu cơ và kiểm soát nghiêm ngặt thời gian cách ly sinh học.</p>
+                        <div id="pub-pillars-eyebrow" class="text-xs font-extrabold uppercase tracking-widest text-[#4caf50]">TIÊU CHUẨN CANH TÁC TỬ TẾ</div>
+                        <h2 id="pub-pillars-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Minh bạch từ Gốc Vườn đến Bàn Ăn</h2>
+                        <p id="pub-pillars-subtitle" class="text-xs sm:text-sm text-slate-500">Mỗi khu vườn tại Gia Huy Farm đều được hồ sơ hóa điều kiện thổ nhưỡng, nhật ký dinh dưỡng hữu cơ và kiểm soát nghiêm ngặt thời gian cách ly sinh học.</p>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div id="pub-pillars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                         <div class="pub-card-lift bg-white rounded-3xl p-6 border border-slate-100 shadow-lg shadow-slate-200/40 space-y-3">
                             <div class="w-12 h-12 rounded-2xl bg-[#f1f8e9] text-[#2e7d32] flex items-center justify-center text-2xl shadow-2xs">⛰️</div>
                             <h3 class="text-base font-extrabold text-slate-900">Đất Đỏ Bazan & Nước Ngầm</h3>
@@ -418,6 +424,22 @@
                             <button type="button" onclick="openPublicSurveyRequestModal('')" class="text-[#a3e635] font-extrabold hover:underline shrink-0">Đặt bao tiêu →</button>
                         </div>
                     </div>
+                </div>
+
+                <!-- KHỐI CÂU CHUYỆN NHÀ VƯỜN & TIN MÙA VỤ TRÊN TRANG CHỦ -->
+                <div id="pub-home-posts-section" class="space-y-5">
+                    <div class="flex flex-wrap items-end justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="text-xs font-extrabold uppercase tracking-widest text-[#4caf50]">CHUYÊN MỤC NHÀ VƯỜN & MÙA VỤ</div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Câu Chuyện Nhà Vườn & Tin Mùa Vụ</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Chia sẻ thực tế quy trình canh tác sạch, lịch thu hoạch trái chín cây và nhịp sống trên đồi đất đỏ Bazan Kông Chro.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="pub-home-posts-owner-btn" type="button" onclick="openPostModalFromPublic()" class="hidden px-3.5 py-2.5 rounded-xl bg-[#f1f8e9] hover:bg-[#e2f1d4] text-[#2e7d32] text-xs font-extrabold transition">✍️ + Đăng bài viết mới</button>
+                            <button type="button" onclick="switchPublicWebTab('POSTS')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Xem tất cả bài viết & mùa vụ →</button>
+                        </div>
+                    </div>
+                    <div id="pub-home-posts-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
                 </div>
 
                 <!-- KHỐI KỆ NÔNG SẢN THEO MÙA TRÊN TRANG CHỦ -->
@@ -603,7 +625,48 @@
                 <div id="pub-trace-inline-result" class="space-y-5"></div>
             </section>
 
-            <!-- ================= TAB 5: CỬA HÀNG NÔNG SẢN & ĐẶT HÀNG TRỰC TIẾP (SHOP) ================= -->
+            <!-- ================= TAB 5: BÀI VIẾT & CÂU CHUYỆN NHÀ VƯỜN / MÙA VỤ (POSTS) ================= -->
+            <section id="pub-pane-POSTS" class="hidden space-y-8">
+                <div class="pub-hero-forest rounded-[28px] p-6 sm:p-9 text-white shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-[#4caf50]/20 blur-[90px] pointer-events-none"></div>
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 relative z-10">
+                        <div class="space-y-2.5 max-w-3xl">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#4caf50]/20 border border-[#4caf50]/35 text-[#86efac] text-[11px] font-extrabold uppercase tracking-wider">
+                                📰 BÀI VIẾT & CÂU CHUYỆN NHÀ VƯỜN
+                            </span>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
+                                Chuyện từ gốc vườn, <span class="text-[#86efac]">kỹ thuật sạch & bản tin mùa vụ.</span>
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Nơi Gia Huy Farm chia sẻ chân thực hành trình nuôi dưỡng đất đỏ Bazan, lịch cắt trái chín cây tại Kông Chro, video thực địa và các chuyến ghé thăm khảo sát của đối tác bao tiêu.
+                            </p>
+                            <div id="pub-posts-hero-stats" class="flex flex-wrap gap-3 pt-2"></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 shrink-0">
+                            <button id="pub-posts-owner-add-btn" type="button" onclick="openPostModalFromPublic()" class="hidden px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg inline-flex items-center gap-2 transition">
+                                <span>✍️</span><span>+ Viết Bài Mới</span>
+                            </button>
+                            <button type="button" onclick="openPublicSurveyRequestModal('')" class="px-5 py-3 rounded-2xl bg-[#4caf50] hover:bg-[#2e7d32] text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-[#4caf50]/30 inline-flex items-center gap-2 transition">
+                                <span>🤝</span><span>Kết nối Thăm vườn / Bao tiêu</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh lọc Chuyên mục & Tìm kiếm bài viết -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div id="pub-posts-cat-pills" class="flex flex-wrap gap-2 text-xs"></div>
+                    <input type="text" id="pub-posts-search" oninput="renderPublicWebPosts()" placeholder="🔍 Tìm bài viết, mùa vụ sầu riêng, bưởi da xanh, cà phê..." class="w-full md:w-80 px-4 py-2.5 rounded-full border border-slate-200 bg-white shadow-2xs text-xs focus:outline-none focus:border-[#4caf50]">
+                </div>
+
+                <!-- Bài viết tiêu điểm nổi bật -->
+                <div id="pub-posts-spotlight" class="hidden"></div>
+
+                <!-- Lưới tạp chí bài viết 3 cột -->
+                <div id="pub-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+
+            <!-- ================= TAB 6: CỬA HÀNG NÔNG SẢN & ĐẶT HÀNG TRỰC TIẾP (SHOP) ================= -->
             <section id="pub-pane-SHOP" class="hidden space-y-6">
                 <!-- Hero Cửa hàng cảm hứng từ /san-pham -->
                 <div class="pub-hero-forest rounded-[28px] p-6 sm:p-9 text-white shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -663,6 +726,7 @@
                         <li><button type="button" onclick="switchPublicWebTab('HOME')" class="hover:text-[#86efac] transition">→ Trang chủ & Tổng quan Sinh thái</button></li>
                         <li><button type="button" onclick="switchPublicWebTab('GARDENS')" class="hover:text-[#86efac] transition">→ Khảo sát Vườn & Hồ sơ Thổ nhưỡng</button></li>
                         <li><button type="button" onclick="switchPublicWebTab('DIARY')" class="hover:text-[#86efac] transition">→ Nhật ký Canh tác Trực tuyến 24/7</button></li>
+                        <li><button type="button" onclick="switchPublicWebTab('POSTS')" class="hover:text-[#86efac] transition">→ Bài viết & Câu chuyện Nhà vườn</button></li>
                         <li><button type="button" onclick="switchPublicWebTab('TRACE')" class="hover:text-[#86efac] transition">→ Cổng Tra cứu Mã QR Truy xuất</button></li>
                         <li><button type="button" onclick="switchPublicWebTab('SHOP')" class="hover:text-[#86efac] transition">→ Gian hàng Nông sản Tại vườn</button></li>
                     </ul>
@@ -780,6 +844,24 @@
                 <button type="button" onclick="closeModal('pub-plot-survey-modal')" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold shrink-0">✕ Đóng</button>
             </div>
             <div id="pub-survey-detail-body" class="p-4 sm:p-6 overflow-y-auto space-y-5 bg-[#fcfdfc]"></div>
+        </div>
+    </div>
+
+    <!-- MODAL ĐỌC CHI TIẾT BÀI VIẾT & CÂU CHUYỆN NHÀ VƯỜN (EDITORIAL READER MODAL) -->
+    <div id="pub-post-reader-modal" onclick="if(event.target===this) closeModal('pub-post-reader-modal')" class="pub-web-scope fixed inset-0 bg-slate-950/80 hidden items-center justify-center p-2 sm:p-4 z-[68] no-print" style="background-image:none;background-color:rgba(2,6,23,0.8)">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 text-xs">
+            <div class="pub-hero-forest text-white px-4 sm:px-6 py-3.5 flex justify-between items-center gap-3 shrink-0">
+                <div class="min-w-0">
+                    <div id="pub-post-reader-cat" class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#86efac]">📰 CÂU CHUYỆN NHÀ VƯỜN • GIA HUY FARM</div>
+                    <h3 id="pub-post-reader-header-title" class="font-extrabold text-sm sm:text-base truncate">Bài viết Gia Huy Farm</h3>
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button id="pub-post-reader-edit-btn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold">✎ Sửa bài</button>
+                    <button id="pub-post-reader-share-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold">🔗 Copy Link</button>
+                    <button type="button" onclick="closeModal('pub-post-reader-modal')" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold">✕ Đóng</button>
+                </div>
+            </div>
+            <div id="pub-post-reader-body" class="p-4 sm:p-7 overflow-y-auto space-y-6 bg-[#fcfdfc]"></div>
         </div>
     </div>
 
@@ -902,15 +984,19 @@
                         <option value="RESERVED">🤝 Đã nhận cọc bao tiêu một phần sản lượng</option>
                     </select>
                 </div>
-                <div class="space-y-2">
+                <div class="space-y-2 p-3 rounded-2xl bg-emerald-50/50 border border-emerald-200/80">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold cursor-pointer inline-flex items-center gap-1.5">
-                            <span>📷 Tải thêm ảnh khảo sát thực tế của Lô vườn</span>
+                        <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-2xs">
+                            <span>📷 Tải ảnh từ Điện thoại / Máy tính</span>
                             <input type="file" accept="image/*" multiple onchange="handleOwnerSurveyPhotoUpload(event)" class="hidden">
                         </label>
-                        <span class="text-[11px] text-slate-500">Ảnh tự động nén nhẹ & đồng bộ Cloud</span>
+                        <span class="text-[11px] text-emerald-900 font-semibold">Hoặc dán Link ảnh / Google Drive bên dưới</span>
                     </div>
-                    <div id="osv-photos-preview" class="flex flex-wrap gap-2"></div>
+                    <div class="flex gap-1.5">
+                        <input type="text" id="osv-photo-url-input" placeholder="🔗 Dán link ảnh trực tiếp hoặc link chia sẻ Google Drive..." onkeydown="if(event.key==='Enter'){event.preventDefault();addOwnerSurveyPhotoByUrl();}" class="flex-1 px-3 py-2 rounded-xl border border-emerald-300 bg-white">
+                        <button type="button" onclick="addOwnerSurveyPhotoByUrl()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold shrink-0">+ Thêm Link ảnh</button>
+                    </div>
+                    <div id="osv-photos-preview" class="flex flex-wrap gap-2 pt-1"></div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
                     <button type="button" onclick="closeModal('pub-owner-survey-modal')" class="px-4 py-2 rounded-xl bg-slate-100 font-bold">Hủy</button>
@@ -1052,6 +1138,10 @@
             <button data-tab="orders" onclick="switchTab('orders')" class="tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-white/5 transition">
                 <span class="flex items-center gap-2.5"><span>🧾</span><span>Đơn hàng & Khách mua</span></span>
                 <span id="sidebar-new-orders-badge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white font-bold text-[10px]">0</span>
+            </button>
+            <button data-tab="cms" onclick="switchTab('cms')" class="tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-white/5 transition">
+                <span class="flex items-center gap-2.5"><span>🌐</span><span>Giao diện & Bài viết Web</span></span>
+                <span id="sidebar-cms-posts-badge" class="px-1.5 py-0.5 rounded-md bg-teal-500/20 border border-teal-400/30 text-teal-200 font-semibold text-[9.5px]">0 bài</span>
             </button>
             <button data-tab="supplies" onclick="switchTab('supplies')" class="tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-white/5 transition">
                 <span class="flex items-center gap-2.5"><span>🧪</span><span>Kho Phân bón & Vật tư</span></span>
@@ -1342,6 +1432,252 @@
 
                 <div id="shop-summary-bar" class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
                 <div id="shop-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- ================= 5B. QUẢN TRỊ GIAO DIỆN TRANG CHỦ & BÀI VIẾT NHÀ VƯỜN (0% CODE CMS) ================= -->
+            <section id="tab-cms" class="tab-pane hidden space-y-5">
+                <div class="bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-wrap justify-between items-center gap-3 shadow-sm">
+                    <div class="space-y-1 max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-base md:text-lg font-bold text-white">🌐 Quản Trị Giao Diện Website & Bài Viết Nhà Vườn</h2>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-400/30 text-emerald-200 text-[10px] font-bold">0% Code • Tự động nén & Tải nhẹ Cloud</span>
+                        </div>
+                        <p class="text-xs text-emerald-100/90">Chỉnh sửa trực tiếp mọi tiêu đề, hình ảnh Banner Trang chủ, 4 trụ cột sinh thái và đăng bài viết mùa vụ / video YouTube thực tế từ điện thoại hoặc máy tính.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="openPostModal('')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm">✍️ + Đăng Bài Viết / Tin Mùa Vụ</button>
+                        <button type="button" onclick="previewPublicWeb('HOME')" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">👁 Xem Trang Chủ</button>
+                        <button type="button" onclick="previewPublicWeb('POSTS')" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">📰 Xem Chuyên Mục Bài Viết</button>
+                    </div>
+                </div>
+
+                <!-- Thanh chuyển nhanh khối CMS -->
+                <div class="bg-white p-2.5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl font-bold">
+                        <button type="button" id="cms-subtab-ALL" onclick="switchCmsSubtab('ALL')" class="px-3.5 py-1.5 rounded-lg bg-white text-emerald-700 shadow-2xs">📋 Hiện đầy đủ cả 2 phần</button>
+                        <button type="button" id="cms-subtab-HOMEPAGE" onclick="switchCmsSubtab('HOMEPAGE')" class="px-3.5 py-1.5 rounded-lg text-slate-600">🎨 Tùy chỉnh Banner & Trang chủ</button>
+                        <button type="button" id="cms-subtab-POSTS" onclick="switchCmsSubtab('POSTS')" class="px-3.5 py-1.5 rounded-lg text-slate-600">📰 Bài viết & Câu chuyện Nhà vườn</button>
+                    </div>
+                    <div class="text-[11px] text-slate-500 px-2">💡 Hỗ trợ cả <b>Tải ảnh trực tiếp từ máy</b> và <b>Dán link ảnh / Google Drive</b></div>
+                </div>
+
+                <!-- PHẦN 1: TÙY CHỈNH BANNER TRANG CHỦ & 4 TRỤ CỘT SINH THÁI (db.siteConfig) -->
+                <div id="cms-pane-homepage" class="bg-white rounded-3xl border border-slate-200 shadow-2xs overflow-hidden text-xs">
+                    <div class="px-4 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">🎨 1. Tùy Chỉnh Giao Diện & Hình Ảnh Trang Chủ Công Khai</h3>
+                            <p class="text-[11px] text-slate-500">Thay đổi nội dung Hero Banner, ảnh đại diện trang trại, 3 thẻ ảnh nhỏ và 4 cam kết sinh thái.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="cms-reset-siteconfig-btn" onclick="resetSiteConfigToDefault()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-300 hover:border-rose-300 text-slate-700 hover:text-rose-700 font-bold transition">↺ Reset về mặc định</button>
+                            <button type="button" onclick="document.getElementById('cms-site-config-form')?.requestSubmit()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-2xs">💾 Lưu Giao Diện Trang Chủ</button>
+                        </div>
+                    </div>
+
+                    <form id="cms-site-config-form" class="p-4 sm:p-6 space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                            <!-- Khối trái: Văn bản Hero -->
+                            <div class="lg:col-span-6 p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3">
+                                <div class="font-bold text-emerald-900 text-xs uppercase tracking-wider">✨ Nội dung Khẩu hiệu Banner Đầu Trang (Hero)</div>
+                                <div>
+                                    <label class="font-bold text-slate-700">Dòng nhãn Eyebrow trên cùng</label>
+                                    <input type="text" id="cms-hero-eyebrow" placeholder="TRỰC TUYẾN 24/7 • NHẬT KÝ & KHẢO SÁT THỰC ĐỊA" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="font-bold text-slate-700">Tiêu đề chính (Chữ trắng)</label>
+                                        <input type="text" id="cms-hero-title" placeholder="Nông sản tử tế từ vùng đất đỏ Bazan" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                                    </div>
+                                    <div>
+                                        <label class="font-bold text-emerald-700">Cụm chữ nhấn (Màu xanh ngọc)</label>
+                                        <input type="text" id="cms-hero-highlight" placeholder="Kông Chro — Gia Lai." class="w-full mt-1 px-3 py-2 rounded-xl border border-emerald-300 bg-white font-bold text-emerald-800">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700">Đoạn giới thiệu ngắn dưới tiêu đề (Hero Subtitle)</label>
+                                    <textarea id="cms-hero-subtitle" rows="2" placeholder="Giới thiệu ngắn gọn về định hướng canh tác sạch của nhà vườn..." class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Khối phải: Ảnh chính Hero + Badge + Caption -->
+                            <div class="lg:col-span-6 p-4 rounded-2xl bg-emerald-50/40 border border-emerald-200/80 space-y-3">
+                                <div class="font-bold text-emerald-900 text-xs uppercase tracking-wider">🖼️ Ảnh Lớn Banner Trang Chủ & Chú Thích</div>
+                                <div class="flex items-center gap-3">
+                                    <img id="cms-hero-main-preview" src="assets/vietnam-coffee-farm.jpg" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="Hero Preview" class="w-28 h-20 rounded-2xl object-cover border border-emerald-300 bg-slate-200 shrink-0">
+                                    <div class="flex-1 min-w-0 space-y-2">
+                                        <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-2xs">
+                                            <span>📷 Tải ảnh từ Điện thoại / Máy tính</span>
+                                            <input type="file" accept="image/*" onchange="handleCmsHeroMainUpload(event)" class="hidden">
+                                        </label>
+                                        <input type="text" id="cms-hero-main-url" oninput="handleCmsHeroMainUrlInput(this.value)" placeholder="🔗 Hoặc dán Link ảnh / Link Google Drive..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <div>
+                                        <label class="font-bold text-slate-700">Huy hiệu địa điểm góc trên</label>
+                                        <input type="text" id="cms-hero-loc-badge" placeholder="📍 Độ cao ~520m • Đất đỏ Bazan Kông Chro" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="font-bold text-slate-700">Nhãn phụ góc dưới</label>
+                                        <input type="text" id="cms-hero-caption-tag" placeholder="Vùng nguyên liệu sinh thái" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="font-bold text-slate-700">Chú thích chính góc dưới</label>
+                                        <input type="text" id="cms-hero-caption" placeholder="Xen canh Cây ăn trái & Cà phê Chín Đỏ" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Thẻ ảnh nhỏ dưới Hero -->
+                        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3">
+                            <div class="font-bold text-slate-900 text-xs uppercase tracking-wider">🌿 3 Thẻ Ảnh Nhỏ Dưới Khung Banner Chính</div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                                <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <img id="cms-hcard-prev-0" src="assets/durian-tree.jpg" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="Card 1" class="w-16 h-12 rounded-xl object-cover border border-slate-200 shrink-0">
+                                        <div class="flex-1 min-w-0">
+                                            <label class="text-[11px] font-bold text-slate-600">Tiêu đề thẻ nhỏ 1</label>
+                                            <input type="text" id="cms-hcard-label-0" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <label class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold cursor-pointer shrink-0">
+                                            📷 Tải ảnh
+                                            <input type="file" accept="image/*" onchange="handleCmsHeroCardUpload(event, 0)" class="hidden">
+                                        </label>
+                                        <input type="text" id="cms-hcard-url-0" oninput="handleCmsHeroCardUrlInput(0, this.value)" placeholder="🔗 Link ảnh / Google Drive..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300">
+                                    </div>
+                                </div>
+                                <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <img id="cms-hcard-prev-1" src="assets/pomelo-wiki.jpg" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="Card 2" class="w-16 h-12 rounded-xl object-cover border border-slate-200 shrink-0">
+                                        <div class="flex-1 min-w-0">
+                                            <label class="text-[11px] font-bold text-slate-600">Tiêu đề thẻ nhỏ 2</label>
+                                            <input type="text" id="cms-hcard-label-1" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <label class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold cursor-pointer shrink-0">
+                                            📷 Tải ảnh
+                                            <input type="file" accept="image/*" onchange="handleCmsHeroCardUpload(event, 1)" class="hidden">
+                                        </label>
+                                        <input type="text" id="cms-hcard-url-1" oninput="handleCmsHeroCardUrlInput(1, this.value)" placeholder="🔗 Link ảnh / Google Drive..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300">
+                                    </div>
+                                </div>
+                                <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <img id="cms-hcard-prev-2" src="assets/coffee-cherries.jpg" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="Card 3" class="w-16 h-12 rounded-xl object-cover border border-slate-200 shrink-0">
+                                        <div class="flex-1 min-w-0">
+                                            <label class="text-[11px] font-bold text-slate-600">Tiêu đề thẻ nhỏ 3</label>
+                                            <input type="text" id="cms-hcard-label-2" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <label class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold cursor-pointer shrink-0">
+                                            📷 Tải ảnh
+                                            <input type="file" accept="image/*" onchange="handleCmsHeroCardUpload(event, 2)" class="hidden">
+                                        </label>
+                                        <input type="text" id="cms-hcard-url-2" oninput="handleCmsHeroCardUrlInput(2, this.value)" placeholder="🔗 Link ảnh / Google Drive..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4 Trụ cột Sinh thái & Minh bạch -->
+                        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3.5">
+                            <div class="font-bold text-slate-900 text-xs uppercase tracking-wider">🛡️ 4 Trụ Cột Cam Kết Sinh Thái & Minh Bạch</div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="font-bold text-slate-700">Nhãn nhỏ phía trên</label>
+                                    <input type="text" id="cms-pillars-eyebrow" placeholder="TIÊU CHUẨN CANH TÁC TỬ TẾ" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700">Tiêu đề chính khối 4 trụ cột</label>
+                                    <input type="text" id="cms-pillars-heading" placeholder="Minh bạch từ Gốc Vườn đến Bàn Ăn" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700">Mô tả phụ phía dưới</label>
+                                    <input type="text" id="cms-pillars-subtitle" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-2">
+                                    <div class="flex gap-2">
+                                        <input type="text" id="cms-pillar-icon-0" class="w-12 text-center px-2 py-1.5 rounded-lg border border-slate-300 text-base" title="Biểu tượng Emoji">
+                                        <input type="text" id="cms-pillar-title-0" placeholder="Tiêu đề thẻ 1" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                                    </div>
+                                    <textarea id="cms-pillar-desc-0" rows="3" placeholder="Mô tả thẻ 1..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300"></textarea>
+                                </div>
+                                <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-2">
+                                    <div class="flex gap-2">
+                                        <input type="text" id="cms-pillar-icon-1" class="w-12 text-center px-2 py-1.5 rounded-lg border border-slate-300 text-base" title="Biểu tượng Emoji">
+                                        <input type="text" id="cms-pillar-title-1" placeholder="Tiêu đề thẻ 2" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                                    </div>
+                                    <textarea id="cms-pillar-desc-1" rows="3" placeholder="Mô tả thẻ 2..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300"></textarea>
+                                </div>
+                                <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-2">
+                                    <div class="flex gap-2">
+                                        <input type="text" id="cms-pillar-icon-2" class="w-12 text-center px-2 py-1.5 rounded-lg border border-slate-300 text-base" title="Biểu tượng Emoji">
+                                        <input type="text" id="cms-pillar-title-2" placeholder="Tiêu đề thẻ 3" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                                    </div>
+                                    <textarea id="cms-pillar-desc-2" rows="3" placeholder="Mô tả thẻ 3..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300"></textarea>
+                                </div>
+                                <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-2">
+                                    <div class="flex gap-2">
+                                        <input type="text" id="cms-pillar-icon-3" class="w-12 text-center px-2 py-1.5 rounded-lg border border-slate-300 text-base" title="Biểu tượng Emoji">
+                                        <input type="text" id="cms-pillar-title-3" placeholder="Tiêu đề thẻ 4" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                                    </div>
+                                    <textarea id="cms-pillar-desc-3" rows="3" placeholder="Mô tả thẻ 4..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-between items-center gap-3 pt-2 border-t border-slate-100">
+                            <button type="button" onclick="resetSiteConfigToDefault()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-bold">↺ Reset về mặc định gốc</button>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="previewPublicWeb('HOME')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">👁 Mở Xem Thử Trang Chủ</button>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm">💾 Lưu Giao Diện Trang Chủ</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PHẦN 2: QUẢN LÝ BÀI VIẾT & CÂU CHUYỆN NHÀ VƯỜN (db.posts) -->
+                <div id="cms-pane-posts" class="bg-white rounded-3xl border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-4 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">📰 2. Bài Viết & Câu Chuyện Nhà Vườn / Bản Tin Mùa Vụ</h3>
+                            <p class="text-[11px] text-slate-500">Đăng câu chuyện canh tác, thông báo thu hoạch, nhúng video YouTube / TikTok / Facebook và liên kết thẳng tới Khu vườn hoặc Sản phẩm.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="previewPublicWeb('POSTS')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold">👁 Xem Trang Bài Viết</button>
+                            <button type="button" onclick="openPostModal('')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm">✍️ + Viết Bài Mới</button>
+                        </div>
+                    </div>
+
+                    <div id="cms-posts-kpi-bar" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200/80">
+                        <div class="flex flex-wrap gap-1.5">
+                            <select id="cms-posts-cat-filter" onchange="renderCmsPostsManage()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold">
+                                <option value="ALL">📚 Tất cả chuyên mục</option>
+                                <option value="Câu chuyện Nhà vườn">🌱 Câu chuyện Nhà vườn</option>
+                                <option value="Thông báo Mùa vụ">🧺 Thông báo Mùa vụ</option>
+                                <option value="Kỹ thuật Canh tác Sạch">🌿 Kỹ thuật Canh tác Sạch</option>
+                                <option value="Khách thăm & Bao tiêu">🤝 Khách thăm & Bao tiêu</option>
+                            </select>
+                            <select id="cms-posts-status-filter" onchange="renderCmsPostsManage()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold">
+                                <option value="ALL">Tất cả trạng thái</option>
+                                <option value="PUBLISHED">🟢 Đang công khai</option>
+                                <option value="HIDDEN">⚪ Đang tạm ẩn</option>
+                            </select>
+                        </div>
+                        <input type="text" id="cms-posts-search" oninput="renderCmsPostsManage()" placeholder="🔍 Tìm tiêu đề, nội dung, tác giả..." class="flex-1 min-w-[200px] max-w-xs px-3.5 py-2 rounded-xl border border-slate-200 bg-white">
+                    </div>
+
+                    <div id="cms-posts-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
             </section>
 
             <!-- ================= 6. ĐƠN HÀNG BÁN NÔNG SẢN & KHÁCH HÀNG ================= -->
@@ -2083,16 +2419,143 @@
                     <label class="font-bold text-slate-700">Mô tả hương vị, quy cách & cam kết sạch</label>
                     <textarea id="prd-desc" rows="2" placeholder="VD: Thu hoạch sáng sớm tại Kông Chro, canh tác hữu cơ vi sinh, không chất bảo quản..." class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300"></textarea>
                 </div>
-                <div class="flex items-center gap-3">
-                    <label class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold cursor-pointer">
-                        📷 Tải ảnh sản phẩm thực tế
-                        <input type="file" accept="image/*" onchange="handleProductPhotoUpload(event)" class="hidden">
-                    </label>
+                <div class="p-3 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-2xs">
+                            <span>📷 Tải ảnh sản phẩm từ Điện thoại / Máy tính</span>
+                            <input type="file" accept="image/*" onchange="handleProductPhotoUpload(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="clearProductPhoto()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-rose-600 font-bold text-[11px]">✕ Xóa ảnh riêng</button>
+                    </div>
+                    <input type="text" id="prd-photo-url-input" oninput="handleProductPhotoUrlInput(this.value)" placeholder="🔗 Hoặc dán Link ảnh trực tiếp / Link chia sẻ Google Drive..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white">
                     <div id="prd-photo-preview"></div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
                     <button type="button" onclick="closeModal('product-modal')" class="px-4 py-2 rounded-xl bg-slate-100 font-bold">Hủy</button>
                     <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">💾 Lưu Sản Phẩm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4B: ĐĂNG / CHỈNH SỬA BÀI VIẾT & CÂU CHUYỆN NHÀ VƯỜN (BLOG / SEASONAL NEWS) -->
+    <div id="post-modal" onclick="if(event.target===this) closeModal('post-modal')" class="fixed inset-0 bg-slate-950/75 hidden items-center justify-center p-2 sm:p-4 z-[69] no-print">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[95vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 text-xs">
+            <div class="bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 text-white px-5 py-3.5 flex justify-between items-center shrink-0">
+                <div>
+                    <h3 id="post-modal-title" class="font-bold text-sm">✍️ Đăng Bài Viết & Câu Chuyện Nhà Vườn Mới</h3>
+                    <div class="text-[11px] text-emerald-200">Hỗ trợ tải ảnh trực tiếp, dán Link ảnh / Google Drive, nhúng Video YouTube / TikTok / Facebook</div>
+                </div>
+                <button type="button" onclick="closeModal('post-modal')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold">✕</button>
+            </div>
+            <form id="post-form" class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+                <input type="hidden" id="post-id">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="sm:col-span-2">
+                        <label class="font-bold text-slate-700">Tiêu đề bài viết / thông báo mùa vụ *</label>
+                        <input type="text" id="post-title" required placeholder="VD: Bắt đầu vụ thu hoạch Bưởi Da Xanh ruột hồng chín cây đợt 1..." class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold focus:outline-none focus:border-emerald-600">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700">Chuyên mục *</label>
+                        <select id="post-category" class="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-emerald-900">
+                            <option value="Câu chuyện Nhà vườn">🌱 Câu chuyện Nhà vườn</option>
+                            <option value="Thông báo Mùa vụ">🧺 Thông báo Mùa vụ</option>
+                            <option value="Kỹ thuật Canh tác Sạch">🌿 Kỹ thuật Canh tác Sạch</option>
+                            <option value="Khách thăm & Bao tiêu">🤝 Khách thăm & Bao tiêu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="font-bold text-slate-700">Ngày đăng *</label>
+                        <input type="date" id="post-date" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700">Người viết / Chia sẻ</label>
+                        <input type="text" id="post-author" placeholder="Phạm Xuân Bách — Gia Huy Farm" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700">Trạng thái hiển thị</label>
+                        <select id="post-status" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                            <option value="PUBLISHED">🟢 Công khai trên Website</option>
+                            <option value="HIDDEN">⚪ Tạm ẩn (Lưu nháp)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="font-bold text-slate-700">Tóm tắt mở đầu (Hiển thị nổi bật ngoài thẻ bài viết) *</label>
+                    <textarea id="post-summary" required rows="2" placeholder="Viết 1-2 câu tóm tắt hấp dẫn về nội dung chính của bài viết..." class="w-full mt-1 px-3.5 py-2 rounded-xl border border-slate-300 font-medium"></textarea>
+                </div>
+
+                <div>
+                    <label class="font-bold text-slate-700">Nội dung chi tiết bài viết (Xuống dòng để tách đoạn văn rõ đẹp) *</label>
+                    <textarea id="post-content" required rows="6" placeholder="Chia sẻ chi tiết câu chuyện chăm sóc vườn, đặc điểm thổ nhưỡng, lịch thu hái hoặc quy trình hữu cơ..." class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-300 leading-relaxed"></textarea>
+                </div>
+
+                <!-- ẢNH BÌA CHÍNH (DUAL INPUT) -->
+                <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-emerald-950">🖼️ Ảnh Bìa Chính Của Bài Viết</span>
+                        <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-amber-800 bg-amber-100/80 px-3 py-1 rounded-full border border-amber-300">
+                            <input type="checkbox" id="post-featured" class="accent-amber-600 w-3.5 h-3.5">
+                            <span>📌 Ghim nổi bật lên đầu & Trang chủ</span>
+                        </label>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                        <img id="post-cover-preview" src="assets/vietnam-coffee-farm.jpg" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="Cover" class="w-28 h-20 rounded-2xl object-cover border border-emerald-300 bg-slate-200 shrink-0">
+                        <div class="flex-1 w-full space-y-2">
+                            <div class="flex flex-wrap gap-2">
+                                <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-2xs">
+                                    <span>📷 Tải ảnh bìa từ Điện thoại / Máy tính</span>
+                                    <input type="file" accept="image/*" onchange="handlePostCoverUpload(event)" class="hidden">
+                                </label>
+                            </div>
+                            <input type="text" id="post-cover-url" oninput="handlePostCoverUrlInput(this.value)" placeholder="🔗 Hoặc dán Link ảnh bìa / Link chia sẻ Google Drive..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIDEO THỰC TẾ (YOUTUBE / TIKTOK / FACEBOOK) & ALBUM ẢNH PHỤ -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="font-bold text-slate-800 block">🎬 Link Video Thực Tế (YouTube / Shorts / TikTok / Facebook)</label>
+                        <input type="text" id="post-video-url" oninput="updatePostVideoHint(this.value)" placeholder="VD: https://www.youtube.com/watch?v=... hoặc link TikTok/FB" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                        <div id="post-video-hint" class="text-[11px] text-slate-500">YouTube (watch / youtu.be / shorts) sẽ tự động nhúng khung phát trực tiếp trong bài.</div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-slate-800">📷 Thư Viện Ảnh Thực Địa Kèm Theo</span>
+                            <label class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold cursor-pointer text-[11px]">
+                                + Tải nhiều ảnh
+                                <input type="file" accept="image/*" multiple onchange="handlePostGalleryUpload(event)" class="hidden">
+                            </label>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <input type="text" id="post-gallery-url-input" onkeydown="if(event.key==='Enter'){event.preventDefault();addPostGalleryByUrl();}" placeholder="🔗 Dán link ảnh / Google Drive..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white">
+                            <button type="button" onclick="addPostGalleryByUrl()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold shrink-0">+ Thêm</button>
+                        </div>
+                        <div id="post-gallery-preview" class="flex flex-wrap gap-2 pt-1"></div>
+                    </div>
+                </div>
+
+                <!-- LIÊN KẾT TỚI KHU VƯỜN & SẢN PHẨM CỬA HÀNG -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/80">
+                    <div>
+                        <label class="font-bold text-slate-700">🌱 Liên kết Khu vườn / Lô canh tác (Nút xem Khảo sát & Nhật ký)</label>
+                        <select id="post-linked-plot" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold"></select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700">🛍️ Liên kết Nông sản trên Cửa hàng (Nút Đặt mua ngay trong bài)</label>
+                        <select id="post-linked-product" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold"></select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('post-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Hủy</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm">💾 Lưu & Xuất Bản Bài Viết</button>
                 </div>
             </form>
         </div>
@@ -2444,7 +2907,7 @@
     </div>
 
     <!-- MODAL XEM ẢNH PHÓNG TO -->
-    <div id="lightbox-modal" onclick="if(event.target===this) closeModal('lightbox-modal')" class="fixed inset-0 bg-slate-950/90 hidden items-center justify-center p-4 z-[70] no-print">
+    <div id="lightbox-modal" onclick="if(event.target===this) closeModal('lightbox-modal')" class="fixed inset-0 bg-slate-950/90 hidden items-center justify-center p-4 z-[75] no-print">
         <div class="max-w-3xl w-full flex flex-col items-center space-y-3">
             <img id="lightbox-img" src="" alt="Ảnh thực tế" class="max-h-[80vh] rounded-2xl shadow-2xl object-contain bg-black">
             <div class="flex items-center gap-3">
@@ -2546,6 +3009,99 @@
             LIVESTOCK: { icon: '🐓', label: 'Chăn nuôi' }
         };
 
+        const POST_CATEGORIES = [
+            'Câu chuyện Nhà vườn',
+            'Thông báo Mùa vụ',
+            'Kỹ thuật Canh tác Sạch',
+            'Khách thăm & Bao tiêu'
+        ];
+
+        function createDefaultSiteConfig() {
+            return {
+                heroEyebrow: 'TRỰC TUYẾN 24/7 • NHẬT KÝ & KHẢO SÁT THỰC ĐỊA',
+                heroTitle: 'Nông sản tử tế từ vùng đất đỏ Bazan',
+                heroHighlight: 'Kông Chro — Gia Lai.',
+                heroSubtitle: 'Hệ sinh thái canh tác hướng Hữu cơ - Sinh học minh bạch 100% hồ sơ khảo sát thổ nhưỡng, nhật ký chăm sóc điện tử và truy xuất mã QR trực tiếp từ trang trại.',
+                heroMainPhoto: 'assets/vietnam-coffee-farm.jpg',
+                heroLocationBadge: '📍 Độ cao ~520m • Đất đỏ Bazan Kông Chro',
+                heroCaptionTag: 'Vùng nguyên liệu sinh thái',
+                heroCaption: 'Xen canh Cây ăn trái & Cà phê Chín Đỏ',
+                heroCards: [
+                    { label: '🍈 Sầu riêng Dona', photo: 'assets/durian-tree.jpg' },
+                    { label: '🍊 Bưởi Da Xanh', photo: 'assets/pomelo-wiki.jpg' },
+                    { label: '☕ Cà phê Chín Đỏ', photo: 'assets/coffee-cherries.jpg' }
+                ],
+                pillarsEyebrow: 'TIÊU CHUẨN CANH TÁC TỬ TẾ',
+                pillarsHeading: 'Minh bạch từ Gốc Vườn đến Bàn Ăn',
+                pillarsSubtitle: 'Mỗi khu vườn tại Gia Huy Farm đều được hồ sơ hóa điều kiện thổ nhưỡng, nhật ký dinh dưỡng hữu cơ và kiểm soát nghiêm ngặt thời gian cách ly sinh học.',
+                pillars: [
+                    { icon: '⛰️', title: 'Đất Đỏ Bazan & Nước Ngầm', desc: 'Tầng đất đỏ Bazan tơi xốp giàu khoáng chất tự nhiên tại Kông Chro kết hợp nguồn nước giếng đá ngầm tưới nhỏ giọt bù áp từng gốc.' },
+                    { icon: '🌿', title: 'Dinh Dưỡng Hữu Cơ - Vi Sinh', desc: 'Ưu tiên phân hữu cơ vi sinh, nấm đối kháng Trichoderma, đạm cá ủ men và tinh dầu Neem - tỏi ớt xua đuổi côn trùng sinh học.' },
+                    { icon: '📔', title: 'Nhật Ký Điện Tử Thực Địa', desc: 'Ghi chép trực tiếp ngoài vườn theo thời gian thực: ngày tưới, loại phân/chế phẩm, thời tiết và hình ảnh sinh trưởng từng giai đoạn.' },
+                    { icon: '🏷️', title: 'Truy Xuất QR & Khóa PHI', desc: 'Hệ thống tự động khóa cảnh báo ngày cách ly an toàn (PHI) trước thu hoạch và cấp mã QR định danh riêng cho từng mẻ nông sản.' }
+                ]
+            };
+        }
+
+        function createDefaultSamplePosts() {
+            const d6 = getLocalIsoDateOffset(-6);
+            const d2 = getLocalIsoDateOffset(-2);
+            const d0 = getLocalIsoDateOffset(0);
+            return [
+                {
+                    id: 'POST-1',
+                    createdAtTs: Date.now() - 600000,
+                    title: 'Hành trình giữ tầng đất đỏ Bazan sống khỏe bằng hữu cơ vi sinh tại Kông Chro',
+                    category: 'Câu chuyện Nhà vườn',
+                    date: d6,
+                    author: 'Phạm Xuân Bách — Chủ trại Gia Huy Farm',
+                    summary: 'Thay vì vắt kiệt đất bằng phân hóa học, Gia Huy Farm chọn giữ thảm cỏ tự nhiên, ủ nấm đối kháng Trichoderma và tưới nước giếng đá ngầm cho hơn 140 gốc Sầu riêng Dona trên đồi Kông Chro.',
+                    content: 'Trên vùng đồi cao khoảng 520m tại xã Kông Chro (Gia Lai), tầng đất đỏ Bazan vốn giàu khoáng chất tự nhiên nhưng rất dễ bị rửa trôi và chai cứng nếu lạm dụng thuốc trừ cỏ hay phân vô cơ kéo dài.\n\nNgay từ những mùa vụ đầu tiên kiến thiết vườn Sầu riêng Dona (Lô A1), Gia Huy Farm đã kiên trì nguyên tắc "nuôi đất trước khi nuôi cây": giữ lại thảm cỏ bản địa cắt thấp định kỳ để giữ ẩm mùa khô, bổ sung phân hữu cơ vi sinh kết hợp nấm đối kháng Trichoderma và Humic quanh tán rễ.\n\nMỗi đợt phun phòng côn trùng bằng tinh dầu Neem - tỏi ớt sinh học đều được ghi chép trực tiếp lên Nhật ký Điện tử kèm cảnh báo ngày cách ly an toàn (PHI). Khách hàng và thương lái chỉ cần mở hồ sơ vườn trên điện thoại là thấy trọn vẹn sức khỏe sinh thái từng lô.',
+                    coverPhoto: 'assets/vietnam-coffee-farm.jpg',
+                    gallery: ['assets/durian-orchard.jpg', 'assets/durian-tree.jpg', 'assets/durian-wiki.jpg'],
+                    videoUrl: '',
+                    featured: true,
+                    status: 'PUBLISHED',
+                    linkedPlotId: 'PLT-1',
+                    linkedProductId: 'PRD-4'
+                },
+                {
+                    id: 'POST-2',
+                    createdAtTs: Date.now() - 300000,
+                    title: 'Thông báo vào vụ thu hoạch Bưởi Da Xanh ruột hồng & Cà phê Robusta chín đỏ >95%',
+                    category: 'Thông báo Mùa vụ',
+                    date: d2,
+                    author: 'Tổ Kỹ thuật & Thu hái Gia Huy Farm',
+                    summary: 'Chính thức mở lịch cắt Bưởi Da Xanh Lô B1 đạt độ ngọt thanh tự nhiên và mẻ Cà phê Robusta TR4 sơ chế Honey phơi giàn nhà kính đầu tiên của mùa vụ năm nay.',
+                    content: 'Sau hơn 7 tháng chăm dưỡng hoàn toàn bằng phân hữu cơ vi sinh nở và dịch cá ủ men, khu vườn Bưởi Da Xanh Ruột Hồng (Lô B1 — 120 gốc) đã đạt độ chín sinh lý lý tưởng: vỏ mỏng căng bóng, tép hồng giòn ráo và hậu vị ngọt thanh không the đắng.\n\nSong song đó, lô Cà phê Robusta TR4 (Lô C1) cũng bước vào đợt hái lựa chính vụ với tỷ lệ trái chín đỏ mọng đạt trên 95%, đưa thẳng lên giàn phơi nhà kính sơ chế Honey để giữ trọn lớp đường tự nhiên quanh nhân.\n\nToàn bộ hai mẻ thu hoạch (GHF-BX-2611 và GHF-CF-2611) đều đạt chuẩn an toàn sinh học PHI 0 ngày, có sẵn tem QR dán từng túi/thùng để Quý khách và đại lý kiểm tra nhật ký gốc trước khi nhận hàng.',
+                    coverPhoto: 'assets/pomelo-branch.jpg',
+                    gallery: ['assets/pomelo-wiki.jpg', 'assets/coffee-cherries.jpg', 'assets/coffee-beans-roast.jpg'],
+                    videoUrl: '',
+                    featured: true,
+                    status: 'PUBLISHED',
+                    linkedPlotId: 'PLT-2',
+                    linkedProductId: 'PRD-1'
+                },
+                {
+                    id: 'POST-3',
+                    createdAtTs: Date.now() - 100000,
+                    title: 'Mô hình nông nghiệp tuần hoàn: Cà phê chín đỏ phơi giàn & Gà đồi dưới tán cây',
+                    category: 'Kỹ thuật Canh tác Sạch',
+                    date: d0,
+                    author: 'Phạm Xuân Bách — Kỹ thuật Nông trại',
+                    summary: 'Kết hợp chăn nuôi gà ta thả đồi tự nhiên dưới tán vườn cây ăn trái giúp kiểm soát côn trùng sinh học, tận dụng phụ phẩm nông trại và khép kín vòng tuần hoàn dinh dưỡng.',
+                    content: 'Tại khu Lô D1 dưới tán cây ăn trái thoáng mát, đàn gà ta lai chọi hơn 200 con được thả vận động tự nhiên suốt ngày nắng ấm. Nguồn thức ăn chính gồm bắp hạt khô địa phương, thân chuối băm nhỏ, rau xanh tại vườn và nước uống pha dịch tỏi gừng lên men thảo dược giúp tăng đề kháng tự nhiên.\n\nĐàn gà vừa giúp dọn côn trùng, sâu đất dưới tán vườn, vừa cung cấp nguồn phân chuồng được ủ hoai kỹ cùng nấm vi sinh Trichoderma để quay lại bón cho vườn Cà phê Robusta và Bưởi Da Xanh.\n\nCách làm chậm rãi nhưng bền vững này giúp nông sản Gia Huy Farm giữ được hương vị nguyên bản đặc trưng của vùng đất nắng gió Tây Nguyên.',
+                    coverPhoto: 'assets/coffee-cherries.jpg',
+                    gallery: ['assets/coffee-roasted.jpg', 'assets/hill-chicken.jpg', 'assets/vietnam-coffee-farm.jpg'],
+                    videoUrl: '',
+                    featured: false,
+                    status: 'PUBLISHED',
+                    linkedPlotId: 'PLT-3',
+                    linkedProductId: 'PRD-2'
+                }
+            ];
+        }
+
         function createEmptyFarmData(id, name = 'GIA HUY FARM') {
             return {
                 profile: {
@@ -2562,6 +3118,8 @@
                 },
                 isSampleData: false,
                 sampleBannerDismissed: false,
+                siteConfig: createDefaultSiteConfig(),
+                posts: [],
                 plots: [],
                 diary: [],
                 harvests: [],
@@ -2578,6 +3136,8 @@
         function createSeededSampleFarmData(id = 'FARM1') {
             const f = createEmptyFarmData(id, 'GIA HUY FARM');
             f.isSampleData = true;
+            f.siteConfig = createDefaultSiteConfig();
+            f.posts = createDefaultSamplePosts();
             const dMinus15 = getLocalIsoDateOffset(-15);
             const dMinus10 = getLocalIsoDateOffset(-10);
             const dMinus6 = getLocalIsoDateOffset(-6);
@@ -2763,6 +3323,12 @@
         // Biến trạng thái UI
         let currentDiaryPhotos = [];
         let currentProductPhoto = '';
+        let currentPostCoverPhoto = '';
+        let currentPostGallery = [];
+        let currentCmsSubtab = 'ALL';
+        let publicPostsActiveCat = 'ALL';
+        let cmsHeroMainPhotoDraft = '';
+        let cmsHeroCardPhotosDraft = ['', '', ''];
         let currentDiaryViewMode = 'TIMELINE';
         let currentPlotCatFilter = 'ALL';
         let currentShopStatusFilter = 'ALL';
@@ -2834,9 +3400,280 @@
             m.classList.remove('flex');
         }
 
+        // Ảnh dự phòng SVG nội tuyến đảm bảo 100% thẻ <img> không bao giờ bị gãy trong mọi điều kiện mạng
+        const GHF_FALLBACK_IMG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f291e"/><stop offset="55%" stop-color="#1b4d2e"/><stop offset="100%" stop-color="#2e7d32"/></linearGradient></defs><rect width="800" height="540" fill="url(#g)"/><circle cx="660" cy="110" r="140" fill="#4caf50" fill-opacity="0.18"/><circle cx="130" cy="440" r="180" fill="#86efac" fill-opacity="0.1"/><path d="M370 250C395 205 445 210 458 255C430 278 390 276 370 250Z" fill="#86efac" fill-opacity="0.85"/><text x="400" y="318" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="700">GIA HUY FARM</text><text x="400" y="348" text-anchor="middle" fill="#bbf7d0" font-family="sans-serif" font-size="14">Nông nghiệp Tử tế • Kông Chro, Gia Lai</text></svg>`);
+
+        // ================= BỘ NHỚ ĐỆM MEDIA INDEXEDDB & TỰ ĐỘNG TÁCH ẢNH NẶNG KHỎI FIRESTORE 1MB =================
+        const MEDIA_CACHE_IDB_NAME = 'giahuy_farm_media_cache';
+        const MEDIA_REF_PREFIX = '__ghfMediaRef:';
+        const MEDIA_SINGLE_OFFLOAD_BYTES = 45 * 1024;
+        const STORE_PAYLOAD_MAX_BYTES = 650 * 1024;
+        const MEDIA_DOC_CHUNK_CHARS = 780000;
+        const memoryMediaCache = new Map();
+        const uploadedCloudMediaKeys = new Set();
+        let mediaCacheIdbPromise = null;
+
+        function normalizeExternalImageUrl(rawUrl) {
+            const s = String(rawUrl || '').trim();
+            if (!s) return '';
+            if (s.startsWith('data:image/') || s.startsWith(MEDIA_REF_PREFIX) || s.startsWith('assets/') || s.startsWith('blob:')) return s;
+            const mFile = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{10,})/i);
+            if (mFile && mFile[1]) return `https://lh3.googleusercontent.com/d/${mFile[1]}`;
+            if (/drive\.google\.com/i.test(s)) {
+                const mId = s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/i);
+                if (mId && mId[1]) return `https://lh3.googleusercontent.com/d/${mId[1]}`;
+            }
+            return s;
+        }
+
+        function resolveMediaSrc(src, fallback = GHF_FALLBACK_IMG) {
+            const s = String(src || '').trim();
+            if (!s) return fallback;
+            if (s.startsWith(MEDIA_REF_PREFIX)) {
+                const mid = s.slice(MEDIA_REF_PREFIX.length);
+                return memoryMediaCache.get(mid) || fallback;
+            }
+            return normalizeExternalImageUrl(s) || fallback;
+        }
+
+        function computeMediaHashId(dataUrl) {
+            let h1 = 0x811c9dc5;
+            let h2 = 0x9e3779b9;
+            const len = dataUrl.length;
+            const step = len > 32768 ? Math.max(1, Math.floor(len / 16384)) : 1;
+            for (let i = 0; i < len; i += step) {
+                const c = dataUrl.charCodeAt(i);
+                h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+                h2 = Math.imul(h2 ^ (c + (i & 255)), 0x85ebca6b) >>> 0;
+            }
+            return `M_${h1.toString(36)}_${h2.toString(36)}_${len.toString(36)}`;
+        }
+
+        function openMediaCacheIDB() {
+            if (mediaCacheIdbPromise) return mediaCacheIdbPromise;
+            mediaCacheIdbPromise = new Promise((resolve, reject) => {
+                if (typeof indexedDB === 'undefined') return reject(new Error('No IndexedDB'));
+                const req = indexedDB.open(MEDIA_CACHE_IDB_NAME, 1);
+                req.onupgradeneeded = e => {
+                    const idb = e.target.result;
+                    if (!idb.objectStoreNames.contains('media')) {
+                        idb.createObjectStore('media', { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = e => resolve(e.target.result);
+                req.onerror = e => {
+                    mediaCacheIdbPromise = null;
+                    reject(e.target.error);
+                };
+            });
+            return mediaCacheIdbPromise;
+        }
+
+        async function putMediaCacheItem(mediaId, dataUrl) {
+            if (!mediaId || !dataUrl) return;
+            memoryMediaCache.set(mediaId, dataUrl);
+            try {
+                const idb = await openMediaCacheIDB();
+                await new Promise((res, rej) => {
+                    const tx = idb.transaction('media', 'readwrite');
+                    tx.objectStore('media').put({ id: mediaId, dataUrl, updatedAt: Date.now() });
+                    tx.oncomplete = () => res();
+                    tx.onerror = e => rej(e.target.error);
+                });
+            } catch (_) {}
+        }
+
+        async function getMediaCacheItem(mediaId) {
+            if (!mediaId) return '';
+            if (memoryMediaCache.has(mediaId)) return memoryMediaCache.get(mediaId);
+            try {
+                const idb = await openMediaCacheIDB();
+                const found = await new Promise((res, rej) => {
+                    const tx = idb.transaction('media', 'readonly');
+                    const r = tx.objectStore('media').get(mediaId);
+                    r.onsuccess = () => res(r.result?.dataUrl || '');
+                    r.onerror = e => rej(e.target.error);
+                });
+                if (found) memoryMediaCache.set(mediaId, found);
+                return found;
+            } catch (_) {
+                return '';
+            }
+        }
+
+        function walkMediaStrings(node, visitor) {
+            if (!node || typeof node !== 'object') return;
+            if (Array.isArray(node)) {
+                for (let i = 0; i < node.length; i++) {
+                    const v = node[i];
+                    if (typeof v === 'string') visitor(node, i, v);
+                    else if (v && typeof v === 'object') walkMediaStrings(v, visitor);
+                }
+                return;
+            }
+            const keys = Object.keys(node);
+            for (let i = 0; i < keys.length; i++) {
+                const k = keys[i];
+                const v = node[k];
+                if (typeof v === 'string') visitor(node, k, v);
+                else if (v && typeof v === 'object') walkMediaStrings(v, visitor);
+            }
+        }
+
+        function hydrateFromMemoryCacheSync(targetObj) {
+            walkMediaStrings(targetObj, (parent, key, val) => {
+                if (val.startsWith(MEDIA_REF_PREFIX)) {
+                    const mid = val.slice(MEDIA_REF_PREFIX.length);
+                    if (memoryMediaCache.has(mid)) parent[key] = memoryMediaCache.get(mid);
+                } else if (val.startsWith('data:image/') && val.length > 4096) {
+                    const mid = computeMediaHashId(val);
+                    if (!memoryMediaCache.has(mid)) memoryMediaCache.set(mid, val);
+                }
+            });
+            return targetObj;
+        }
+
+        async function offloadStoreMediaForFirestore(storeObj, docId, colName, forceOverwrite = false) {
+            const cloned = JSON.parse(JSON.stringify(storeObj));
+            const candidates = [];
+            walkMediaStrings(cloned, (parent, key, val) => {
+                if (val.startsWith('data:image/')) {
+                    candidates.push({ parent, key, val, len: val.length });
+                }
+            });
+            if (!candidates.length) {
+                return { payloadStr: JSON.stringify(cloned), offloadedCount: 0 };
+            }
+
+            const toUpload = new Map();
+            const markOffload = (entry) => {
+                if (entry.offloaded) return;
+                const mid = computeMediaHashId(entry.val);
+                entry.parent[entry.key] = MEDIA_REF_PREFIX + mid;
+                entry.offloaded = true;
+                toUpload.set(mid, entry.val);
+            };
+
+            // 1. Tự động tách tất cả ảnh base64 > 45KB
+            candidates.forEach(c => {
+                if (c.len > MEDIA_SINGLE_OFFLOAD_BYTES) markOffload(c);
+            });
+
+            // 2. Nếu tổng JSON vẫn vượt ~650KB, tách tiếp các ảnh còn lại từ lớn tới nhỏ
+            let payloadStr = JSON.stringify(cloned);
+            if (payloadStr.length > STORE_PAYLOAD_MAX_BYTES) {
+                const rest = candidates.filter(c => !c.offloaded && c.len > 1024).sort((a, b) => b.len - a.len);
+                for (const c of rest) {
+                    markOffload(c);
+                    payloadStr = JSON.stringify(cloned);
+                    if (payloadStr.length <= STORE_PAYLOAD_MAX_BYTES) break;
+                }
+            }
+
+            // 3. Lưu vào IndexedDB cache cục bộ và đẩy các companion docs lên Firestore
+            const uploadJobs = [];
+            for (const [mid, dataUrl] of toUpload.entries()) {
+                putMediaCacheItem(mid, dataUrl);
+                if (firestoreDb && docId && colName) {
+                    const mediaDocId = `${docId}__media__${mid}`;
+                    const cacheKey = `${colName}::${mediaDocId}`;
+                    if (!forceOverwrite && uploadedCloudMediaKeys.has(cacheKey)) continue;
+                    uploadJobs.push((async () => {
+                        if (dataUrl.length <= MEDIA_DOC_CHUNK_CHARS) {
+                            await firestoreDb.collection(colName).doc(mediaDocId).set({
+                                mediaId: mid,
+                                parentDocId: docId,
+                                chunkCount: 1,
+                                dataUrl,
+                                app: 'GIA_HUY_FARM_MEDIA',
+                                updatedAt: new Date().toISOString()
+                            });
+                        } else {
+                            const chunks = [];
+                            for (let i = 0; i < dataUrl.length; i += MEDIA_DOC_CHUNK_CHARS) {
+                                chunks.push(dataUrl.slice(i, i + MEDIA_DOC_CHUNK_CHARS));
+                            }
+                            await Promise.all(chunks.map((chunkStr, idx) =>
+                                firestoreDb.collection(colName).doc(idx === 0 ? mediaDocId : `${mediaDocId}__p${idx}`).set({
+                                    mediaId: mid,
+                                    parentDocId: docId,
+                                    chunkCount: chunks.length,
+                                    chunkIndex: idx,
+                                    dataUrl: chunkStr,
+                                    app: 'GIA_HUY_FARM_MEDIA',
+                                    updatedAt: new Date().toISOString()
+                                })
+                            ));
+                        }
+                        uploadedCloudMediaKeys.add(cacheKey);
+                    })());
+                }
+            }
+            if (uploadJobs.length) await Promise.all(uploadJobs);
+            return { payloadStr, offloadedCount: toUpload.size };
+        }
+
+        async function hydrateStoreMediaRefs(targetObj, docId = '', colName = '') {
+            if (!targetObj || typeof targetObj !== 'object') return false;
+            const unresolved = new Map();
+            walkMediaStrings(targetObj, (parent, key, val) => {
+                if (val.startsWith(MEDIA_REF_PREFIX)) {
+                    const mid = val.slice(MEDIA_REF_PREFIX.length);
+                    if (memoryMediaCache.has(mid)) {
+                        parent[key] = memoryMediaCache.get(mid);
+                    } else {
+                        if (!unresolved.has(mid)) unresolved.set(mid, []);
+                        unresolved.get(mid).push({ parent, key });
+                    }
+                } else if (val.startsWith('data:image/') && val.length > 4096) {
+                    const mid = computeMediaHashId(val);
+                    if (!memoryMediaCache.has(mid)) putMediaCacheItem(mid, val);
+                }
+            });
+
+            if (!unresolved.size) return false;
+
+            await Promise.all(Array.from(unresolved.entries()).map(async ([mid, refs]) => {
+                let dataUrl = await getMediaCacheItem(mid);
+                if (!dataUrl && firestoreDb && docId && colName) {
+                    try {
+                        const mediaDocId = `${docId}__media__${mid}`;
+                        const snap = await firestoreDb.collection(colName).doc(mediaDocId).get();
+                        if (snap.exists && snap.data()) {
+                            const d = snap.data();
+                            const cnt = Number(d.chunkCount) || 1;
+                            if (cnt <= 1) {
+                                dataUrl = d.dataUrl || '';
+                            } else {
+                                const parts = [d.dataUrl || ''];
+                                const restSnaps = await Promise.all(
+                                    Array.from({ length: cnt - 1 }, (_, idx) =>
+                                        firestoreDb.collection(colName).doc(`${mediaDocId}__p${idx + 1}`).get()
+                                    )
+                                );
+                                restSnaps.forEach(s => parts.push(s.exists ? (s.data()?.dataUrl || '') : ''));
+                                dataUrl = parts.join('');
+                            }
+                            if (dataUrl) {
+                                await putMediaCacheItem(mid, dataUrl);
+                                uploadedCloudMediaKeys.add(`${colName}::${mediaDocId}`);
+                            }
+                        }
+                    } catch (err) {
+                        console.warn('Media hydrate warning:', mid, err);
+                    }
+                }
+                if (dataUrl) {
+                    refs.forEach(({ parent, key }) => { parent[key] = dataUrl; });
+                }
+            }));
+            return true;
+        }
+
         function openLightbox(src, caption = '') {
-            if (!src) return;
-            document.getElementById('lightbox-img').src = src;
+            const resolved = resolveMediaSrc(src, '');
+            if (!resolved) return;
+            document.getElementById('lightbox-img').src = resolved;
             document.getElementById('lightbox-caption').textContent = caption;
             openModal('lightbox-modal');
         }
@@ -2854,7 +3691,11 @@
                 canvas.height = h;
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, w, h);
-                callback(canvas.toDataURL('image/jpeg', quality));
+                const out = canvas.toDataURL('image/jpeg', quality);
+                if (out.length > MEDIA_SINGLE_OFFLOAD_BYTES) {
+                    putMediaCacheItem(computeMediaHashId(out), out);
+                }
+                callback(out);
             };
             img.onerror = () => callback(dataUrl);
             img.src = dataUrl;
@@ -2913,11 +3754,45 @@
             return str.charAt(0).toUpperCase() + str.slice(1) + ' đồng chẵn.';
         }
 
-        // Ảnh dự phòng SVG nội tuyến đảm bảo 100% thẻ <img> không bao giờ bị gãy trong mọi điều kiện mạng
-        const GHF_FALLBACK_IMG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f291e"/><stop offset="55%" stop-color="#1b4d2e"/><stop offset="100%" stop-color="#2e7d32"/></linearGradient></defs><rect width="800" height="540" fill="url(#g)"/><circle cx="660" cy="110" r="140" fill="#4caf50" fill-opacity="0.18"/><circle cx="130" cy="440" r="180" fill="#86efac" fill-opacity="0.1"/><path d="M370 250C395 205 445 210 458 255C430 278 390 276 370 250Z" fill="#86efac" fill-opacity="0.85"/><text x="400" y="318" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="700">GIA HUY FARM</text><text x="400" y="348" text-anchor="middle" fill="#bbf7d0" font-family="sans-serif" font-size="14">Nông nghiệp Tử tế • Kông Chro, Gia Lai</text></svg>`);
-
         function ensureFarmSchema(f) {
+            if (!f) return;
             if (!f.profile) f.profile = createEmptyFarmData('FARM1').profile;
+            const defCfg = createDefaultSiteConfig();
+            if (!f.siteConfig || typeof f.siteConfig !== 'object') {
+                f.siteConfig = defCfg;
+            } else {
+                ['heroEyebrow', 'heroTitle', 'heroHighlight', 'heroSubtitle', 'heroMainPhoto', 'heroLocationBadge', 'heroCaptionTag', 'heroCaption', 'pillarsEyebrow', 'pillarsHeading', 'pillarsSubtitle'].forEach(k => {
+                    if (typeof f.siteConfig[k] !== 'string') f.siteConfig[k] = defCfg[k];
+                });
+                if (!Array.isArray(f.siteConfig.heroCards) || f.siteConfig.heroCards.length < 3) {
+                    f.siteConfig.heroCards = defCfg.heroCards.map((dc, idx) => ({
+                        label: f.siteConfig.heroCards?.[idx]?.label || dc.label,
+                        photo: f.siteConfig.heroCards?.[idx]?.photo || dc.photo
+                    }));
+                } else {
+                    f.siteConfig.heroCards = f.siteConfig.heroCards.slice(0, 3).map((c, idx) => ({
+                        label: typeof c?.label === 'string' ? c.label : defCfg.heroCards[idx].label,
+                        photo: typeof c?.photo === 'string' && c.photo ? c.photo : defCfg.heroCards[idx].photo
+                    }));
+                }
+                if (!Array.isArray(f.siteConfig.pillars) || f.siteConfig.pillars.length < 4) {
+                    f.siteConfig.pillars = defCfg.pillars.map((dp, idx) => ({
+                        icon: f.siteConfig.pillars?.[idx]?.icon || dp.icon,
+                        title: f.siteConfig.pillars?.[idx]?.title || dp.title,
+                        desc: f.siteConfig.pillars?.[idx]?.desc || dp.desc
+                    }));
+                } else {
+                    f.siteConfig.pillars = f.siteConfig.pillars.slice(0, 4).map((p, idx) => ({
+                        icon: typeof p?.icon === 'string' ? p.icon : defCfg.pillars[idx].icon,
+                        title: typeof p?.title === 'string' ? p.title : defCfg.pillars[idx].title,
+                        desc: typeof p?.desc === 'string' ? p.desc : defCfg.pillars[idx].desc
+                    }));
+                }
+            }
+            if (!Array.isArray(f.posts)) f.posts = [];
+            if (f.isSampleData && !f.posts.length && !f.samplePostsCleared) {
+                f.posts = createDefaultSamplePosts();
+            }
             if (!Array.isArray(f.plots)) f.plots = [];
             if (!Array.isArray(f.diary)) f.diary = [];
             if (!Array.isArray(f.harvests)) f.harvests = [];
@@ -2935,6 +3810,7 @@
             return Object.values(storeObj.farms).reduce((sum, f) => {
                 if (!f) return sum;
                 return sum
+                    + (f.posts?.length || 0)
                     + (f.plots?.length || 0)
                     + (f.diary?.length || 0)
                     + (f.harvests?.length || 0)
@@ -2956,6 +3832,7 @@
         let cloudPushTimer = null;
         let hasInitialCloudPull = false;
         let lastKnownCloudRecordCount = 0;
+        let cloudPullSeq = 0;
 
         function getEffectiveDocId(syncId) {
             const clean = (syncId || DEFAULT_SYNC_ID).trim();
@@ -3008,6 +3885,26 @@
             }
         }
 
+        function persistMultiStoreLocally(storeObj) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(storeObj));
+            } catch (_) {
+                try {
+                    const compact = JSON.parse(JSON.stringify(storeObj));
+                    walkMediaStrings(compact, (parent, key, val) => {
+                        if (val.startsWith('data:image/') && val.length > MEDIA_SINGLE_OFFLOAD_BYTES) {
+                            const mid = computeMediaHashId(val);
+                            putMediaCacheItem(mid, val);
+                            parent[key] = MEDIA_REF_PREFIX + mid;
+                        }
+                    });
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(compact));
+                } catch (e2) {
+                    showToast('⚠️ Bộ nhớ trình duyệt gần đầy, hãy tải file sao lưu .JSON!', 'amber');
+                }
+            }
+        }
+
         function subscribeToFarmCloudDoc(collectionName = 'giahuy_farm_sync') {
             if (!firestoreDb) return;
             if (firestoreUnsubscribe) {
@@ -3021,11 +3918,15 @@
             setCloudStatusUI('● Đang kết nối Cloud...', 'text-sky-400', `Mã đồng bộ: ${syncId}`);
 
             const docRef = firestoreDb.collection(activeCloudCollection).doc(docId);
-            firestoreUnsubscribe = docRef.onSnapshot(snap => {
+            firestoreUnsubscribe = docRef.onSnapshot(async snap => {
+                const mySeq = ++cloudPullSeq;
                 if (snap.exists && snap.data()?.payload) {
                     try {
                         const remoteStore = JSON.parse(snap.data().payload);
                         if (remoteStore && remoteStore.farms) {
+                            await hydrateStoreMediaRefs(remoteStore, docId, activeCloudCollection);
+                            if (mySeq !== cloudPullSeq) return;
+                            Object.values(remoteStore.farms).forEach(ensureFarmSchema);
                             const remoteCnt = countFarmStoreRecords(remoteStore);
                             const localCnt = countFarmStoreRecords(multiStore);
                             if (!hasInitialCloudPull && localCnt > remoteCnt + 4 && !multiStore.farms[multiStore.activeFarmId]?.isSampleData) {
@@ -3038,7 +3939,7 @@
                             multiStore.activeFarmId = keepId || Object.keys(multiStore.farms)[0];
                             db = multiStore.farms[multiStore.activeFarmId];
                             ensureFarmSchema(db);
-                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(multiStore)); } catch (_) {}
+                            persistMultiStoreLocally(multiStore);
                             lastKnownCloudRecordCount = remoteCnt;
                             hasInitialCloudPull = true;
                             captureDailyVaultSnapshotIfNeeded(multiStore, 'Bản tự động hàng ngày');
@@ -3109,8 +4010,10 @@
             const syncId = (localStorage.getItem(SYNC_KEY_STORAGE) || DEFAULT_SYNC_ID).trim();
             const docId = getEffectiveDocId(syncId);
             try {
+                const { payloadStr, offloadedCount } = await offloadStoreMediaForFirestore(multiStore, docId, activeCloudCollection, forceOverwrite);
                 await firestoreDb.collection(activeCloudCollection).doc(docId).set({
-                    payload: JSON.stringify(multiStore),
+                    payload: payloadStr,
+                    mediaOffloadedCount: offloadedCount,
                     app: 'GIA_HUY_FARM',
                     updatedAt: new Date().toISOString()
                 });
@@ -3134,11 +4037,7 @@
                 db.sampleBannerDismissed = true;
             }
             multiStore.farms[multiStore.activeFarmId] = db;
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(multiStore));
-            } catch (e) {
-                showToast('⚠️ Bộ nhớ trình duyệt gần đầy, hãy tải file sao lưu .JSON!', 'amber');
-            }
+            persistMultiStoreLocally(multiStore);
             refreshAllUI();
             schedulePushToCloud();
         }
@@ -3154,11 +4053,14 @@
                         if (!multiStore.farms[multiStore.activeFarmId]) {
                             multiStore.activeFarmId = Object.keys(multiStore.farms)[0];
                         }
+                        Object.values(multiStore.farms).forEach(ensureFarmSchema);
                         db = multiStore.farms[multiStore.activeFarmId];
-                        ensureFarmSchema(db);
+                        hydrateStoreMediaRefs(multiStore, '', '').then(changed => {
+                            if (changed) refreshAllUI();
+                        });
                     }
                 } else {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(multiStore));
+                    persistMultiStoreLocally(multiStore);
                 }
             } catch (e) {
                 console.warn('Load local error:', e);
@@ -3294,7 +4196,8 @@
                 const perm = await handle.requestPermission({ mode: 'readwrite' });
                 if (perm !== 'granted') return false;
 
-                const jsonContent = JSON.stringify(multiStore, null, 2);
+                const exportCopy = hydrateFromMemoryCacheSync(JSON.parse(JSON.stringify(multiStore)));
+                const jsonContent = JSON.stringify(exportCopy, null, 2);
                 const latestFile = await handle.getFileHandle('GiaHuyFarm-Ban-Moi-Nhat.json', { create: true });
                 let writable = await latestFile.createWritable();
                 await writable.write(jsonContent);
@@ -3336,7 +4239,8 @@
         function dismissDailyFolderBanner() { document.getElementById('auto-folder-write-banner')?.classList.add('hidden'); }
 
         function exportBackupJSON() {
-            const blob = new Blob([JSON.stringify(multiStore, null, 2)], { type: 'application/json;charset=utf-8' });
+            const exportCopy = hydrateFromMemoryCacheSync(JSON.parse(JSON.stringify(multiStore)));
+            const blob = new Blob([JSON.stringify(exportCopy, null, 2)], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -3360,11 +4264,14 @@
                         return;
                     }
                     await captureEmergencyVaultSnapshot('Trước khi nhập file JSON sao lưu', false);
+                    const syncId = (localStorage.getItem(SYNC_KEY_STORAGE) || DEFAULT_SYNC_ID).trim();
+                    await hydrateStoreMediaRefs(parsed, getEffectiveDocId(syncId), activeCloudCollection);
                     multiStore = parsed;
+                    Object.values(multiStore.farms).forEach(ensureFarmSchema);
                     db = multiStore.farms[multiStore.activeFarmId] || Object.values(multiStore.farms)[0];
                     ensureFarmSchema(db);
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(multiStore));
-                    refreshAllUI();
+                    persistMultiStoreLocally(multiStore);
+                    refreshAllUI(true);
                     pushStoreToCloudNow(true);
                     showToast('✅ Đã khôi phục toàn bộ dữ liệu từ file .JSON!');
                 } catch (err) {
@@ -3510,9 +4417,9 @@
         }
 
         function getAllowedTabsForRole(role) {
-            if (role === 'ADMIN') return ['dashboard', 'diary', 'plots', 'harvest', 'shop', 'orders', 'supplies', 'finance', 'settings'];
-            if (role === 'MANAGER') return ['dashboard', 'diary', 'plots', 'harvest', 'shop', 'supplies'];
-            if (role === 'SALES') return ['dashboard', 'harvest', 'shop', 'orders'];
+            if (role === 'ADMIN') return ['dashboard', 'diary', 'plots', 'harvest', 'shop', 'orders', 'cms', 'supplies', 'finance', 'settings'];
+            if (role === 'MANAGER') return ['dashboard', 'diary', 'plots', 'harvest', 'shop', 'cms', 'supplies'];
+            if (role === 'SALES') return ['dashboard', 'harvest', 'shop', 'orders', 'cms'];
             if (role === 'WORKER') return ['diary', 'plots', 'harvest'];
             return ['diary', 'plots'];
         }
@@ -3908,6 +4815,8 @@
             const activeShopCnt = (db.products || []).filter(p => p.status !== 'HIDDEN').length;
             const shopBadge = document.getElementById('sidebar-shop-active-badge');
             if (shopBadge) shopBadge.textContent = `${activeShopCnt} SP`;
+            const cmsBadge = document.getElementById('sidebar-cms-posts-badge');
+            if (cmsBadge) cmsBadge.textContent = `${(db.posts || []).filter(p => p.status !== 'HIDDEN').length} bài`;
 
             // Banner mẫu
             const sampleBanner = document.getElementById('sample-data-banner');
@@ -5163,7 +6072,7 @@
                         <div>
                             <div class="h-36 bg-gradient-to-br from-emerald-50 via-teal-50 to-amber-50 relative flex items-center justify-center border-b border-slate-100">
                                 ${p.photo
-                                    ? `<img src="${p.photo}" class="w-full h-full object-cover" alt="${escHtml(p.name)}">`
+                                    ? `<img src="${escHtml(resolveMediaSrc(p.photo))}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" class="w-full h-full object-cover" alt="${escHtml(p.name)}">`
                                     : `<div class="text-5xl select-none">${emoji}</div>`}
                                 <div class="absolute top-2.5 left-2.5">${statusBadge[p.status] || ''}</div>
                                 <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-slate-900/75 text-white font-bold text-[10.5px]">Tồn: ${p.stock || 0} ${escHtml(p.unit)}</div>
@@ -5202,11 +6111,41 @@
             showToast(`Đã chuyển "${p.name}" sang: ${names[p.status]}`);
         }
 
+        function renderProductPhotoPreviewUI() {
+            const box = document.getElementById('prd-photo-preview');
+            if (!box) return;
+            if (!currentProductPhoto) {
+                box.innerHTML = '';
+                return;
+            }
+            box.innerHTML = `<img src="${escHtml(resolveMediaSrc(currentProductPhoto))}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" class="w-16 h-16 rounded-xl object-cover border border-emerald-300">`;
+        }
+
+        function clearProductPhoto() {
+            currentProductPhoto = '';
+            const urlInp = document.getElementById('prd-photo-url-input');
+            if (urlInp) urlInp.value = '';
+            renderProductPhotoPreviewUI();
+        }
+
+        function handleProductPhotoUrlInput(rawVal) {
+            const norm = normalizeExternalImageUrl(rawVal);
+            const urlInp = document.getElementById('prd-photo-url-input');
+            if (urlInp && norm && norm !== rawVal.trim()) {
+                urlInp.value = norm;
+                showToast('🔗 Đã tự chuyển Link Google Drive sang ảnh hiển thị trực tiếp!');
+            }
+            currentProductPhoto = norm;
+            renderProductPhotoPreviewUI();
+        }
+
         function openProductModal(id = '') {
             document.getElementById('product-form').reset();
             document.getElementById('prd-id').value = id;
             currentProductPhoto = '';
-            document.getElementById('prd-photo-preview').innerHTML = '';
+            const urlInp = document.getElementById('prd-photo-url-input');
+            if (urlInp) urlInp.value = '';
+            renderProductPhotoPreviewUI();
 
             const batchOpts = ['<option value="">-- Không gắn lô --</option>'];
             (db.harvests || []).forEach(h => {
@@ -5233,7 +6172,10 @@
                     else if (p.plotId) document.getElementById('prd-batch-link').value = 'PLOT:' + p.plotId;
                     if (p.photo) {
                         currentProductPhoto = p.photo;
-                        document.getElementById('prd-photo-preview').innerHTML = `<img src="${p.photo}" class="w-14 h-14 rounded-xl object-cover border border-emerald-200">`;
+                        if (urlInp && !String(p.photo).startsWith('data:image/') && !String(p.photo).startsWith(MEDIA_REF_PREFIX)) {
+                            urlInp.value = p.photo;
+                        }
+                        renderProductPhotoPreviewUI();
                     }
                 }
             } else {
@@ -5249,7 +6191,9 @@
             reader.onload = e => {
                 compressImage(e.target.result, 850, 0.76, dataUrl => {
                     currentProductPhoto = dataUrl;
-                    document.getElementById('prd-photo-preview').innerHTML = `<img src="${dataUrl}" class="w-14 h-14 rounded-xl object-cover border border-emerald-200">`;
+                    const urlInp = document.getElementById('prd-photo-url-input');
+                    if (urlInp) urlInp.value = '';
+                    renderProductPhotoPreviewUI();
                 });
             };
             reader.readAsDataURL(file);
@@ -5286,7 +6230,7 @@
         }
 
         function getProductVisualSrc(prod, farmData) {
-            if (prod?.photo) return prod.photo;
+            if (prod?.photo) return resolveMediaSrc(prod.photo);
             const s = `${prod?.name || ''} ${prod?.category || ''}`.toLowerCase();
             if (s.includes('sầu riêng')) return 'assets/durian-wiki.jpg';
             if (s.includes('bưởi') || s.includes('cam')) return 'assets/pomelo-wiki.jpg';
@@ -5305,9 +6249,10 @@
             const pubLogs = (fData.diary || [])
                 .filter(d => d.plotId === plot.id && d.publicTrace !== false)
                 .sort((a, b) => b.date.localeCompare(a.date));
-            const diaryPhotos = pubLogs.flatMap(d => d.photos || []);
+            const diaryPhotos = pubLogs.flatMap(d => d.photos || []).map(x => resolveMediaSrc(x, '')).filter(Boolean);
             const defaultPack = getPlotLocalAssetPack(plot);
-            const customPhotos = Array.isArray(sv.photos) ? sv.photos.filter(Boolean) : [];
+            const rawCustomPhotos = Array.isArray(sv.photos) ? sv.photos.filter(Boolean) : [];
+            const customPhotos = rawCustomPhotos.map(x => resolveMediaSrc(x, '')).filter(Boolean);
             const allPhotos = [...new Set([...customPhotos, ...diaryPhotos, ...defaultPack])];
 
             const isLivestock = plot.category === 'LIVESTOCK';
@@ -5400,21 +6345,21 @@
         }
 
         function switchPublicWebTab(tab) {
-            const validTabs = ['HOME', 'GARDENS', 'DIARY', 'TRACE', 'SHOP'];
+            const validTabs = ['HOME', 'GARDENS', 'DIARY', 'POSTS', 'TRACE', 'SHOP'];
             currentPublicWebTab = validTabs.includes(tab) ? tab : 'HOME';
             validTabs.forEach(k => {
                 document.getElementById('pub-pane-' + k)?.classList.toggle('hidden', currentPublicWebTab !== k);
                 const dBtn = document.getElementById('pub-nav-' + k);
                 if (dBtn) {
                     dBtn.className = currentPublicWebTab === k
-                        ? 'whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-xl text-[#2e7d32] bg-[#f1f8e9] font-extrabold shadow-2xs transition'
-                        : 'whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 font-bold transition';
+                        ? 'whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-xl text-[#2e7d32] bg-[#f1f8e9] font-extrabold shadow-2xs transition'
+                        : 'whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-xl text-slate-600 hover:text-[#2e7d32] hover:bg-slate-50 font-bold transition';
                 }
                 const mBtn = document.getElementById('pub-mnav-' + k);
                 if (mBtn) {
                     mBtn.className = currentPublicWebTab === k
-                        ? 'shrink-0 px-3.5 py-1.5 rounded-full bg-[#4caf50] text-white font-extrabold shadow-2xs transition'
-                        : 'shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 font-bold transition';
+                        ? 'shrink-0 px-3 py-1.5 rounded-full bg-[#4caf50] text-white font-extrabold shadow-2xs transition'
+                        : 'shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 font-bold transition';
                 }
             });
             if (currentPublicWebTab === 'TRACE') {
@@ -5428,6 +6373,71 @@
             updatePublicCartBar();
         }
 
+        function renderPublicSiteConfig(farmData) {
+            const fData = farmData || publicShopFarmData || db;
+            ensureFarmSchema(fData);
+            const cfg = fData.siteConfig || createDefaultSiteConfig();
+
+            const eyebrowEl = document.getElementById('pub-hero-eyebrow-text');
+            if (eyebrowEl) eyebrowEl.textContent = cfg.heroEyebrow || 'TRỰC TUYẾN 24/7 • NHẬT KÝ & KHẢO SÁT THỰC ĐỊA';
+            const titleMainEl = document.getElementById('pub-hero-title-main');
+            if (titleMainEl) titleMainEl.textContent = cfg.heroTitle || 'Nông sản tử tế từ vùng đất đỏ Bazan';
+            const hiEl = document.getElementById('pub-hero-highlight');
+            if (hiEl) hiEl.textContent = cfg.heroHighlight || '';
+            const subEl = document.getElementById('pub-hero-subtitle');
+            if (subEl) {
+                subEl.textContent = cfg.heroSubtitle || '';
+                subEl.classList.toggle('hidden', !String(cfg.heroSubtitle || '').trim());
+            }
+
+            const mainImg = document.getElementById('pub-hero-main-img');
+            if (mainImg) {
+                mainImg.src = resolveMediaSrc(cfg.heroMainPhoto || 'assets/vietnam-coffee-farm.jpg');
+            }
+            const locBadge = document.getElementById('pub-hero-loc-badge');
+            if (locBadge) locBadge.textContent = cfg.heroLocationBadge || '📍 Độ cao ~520m • Đất đỏ Bazan Kông Chro';
+            const capTag = document.getElementById('pub-hero-caption-tag');
+            if (capTag) capTag.textContent = cfg.heroCaptionTag || 'Vùng nguyên liệu sinh thái';
+            const capTxt = document.getElementById('pub-hero-caption-text');
+            if (capTxt) capTxt.textContent = cfg.heroCaption || 'Xen canh Cây ăn trái & Cà phê Chín Đỏ';
+
+            const thumbsWrap = document.getElementById('pub-hero-thumb-cards');
+            if (thumbsWrap) {
+                thumbsWrap.innerHTML = (cfg.heroCards || []).slice(0, 3).map(c => {
+                    const pSrc = resolveMediaSrc(c.photo || 'assets/vietnam-coffee-farm.jpg');
+                    return `
+                        <div onclick="switchPublicWebTab('GARDENS')" class="cursor-pointer group rounded-xl overflow-hidden relative aspect-[4/3] bg-slate-800 border border-white/10">
+                            <img src="${escHtml(pSrc)}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="${escHtml(c.label || '')}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-1.5 text-[10px] font-bold text-white truncate">${escHtml(c.label || '')}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const pEye = document.getElementById('pub-pillars-eyebrow');
+            if (pEye) pEye.textContent = cfg.pillarsEyebrow || 'TIÊU CHUẨN CANH TÁC TỬ TẾ';
+            const pHead = document.getElementById('pub-pillars-heading');
+            if (pHead) pHead.textContent = cfg.pillarsHeading || 'Minh bạch từ Gốc Vườn đến Bàn Ăn';
+            const pSub = document.getElementById('pub-pillars-subtitle');
+            if (pSub) pSub.textContent = cfg.pillarsSubtitle || '';
+            const pGrid = document.getElementById('pub-pillars-grid');
+            if (pGrid) {
+                const iconTones = [
+                    'bg-[#f1f8e9] text-[#2e7d32]',
+                    'bg-emerald-50 text-emerald-700',
+                    'bg-amber-50 text-[#ec5b13]',
+                    'bg-sky-50 text-sky-700'
+                ];
+                pGrid.innerHTML = (cfg.pillars || []).slice(0, 4).map((pl, idx) => `
+                    <div class="pub-card-lift bg-white rounded-3xl p-6 border border-slate-100 shadow-lg shadow-slate-200/40 space-y-3">
+                        <div class="w-12 h-12 rounded-2xl ${iconTones[idx % 4]} flex items-center justify-center text-2xl shadow-2xs">${escHtml(pl.icon || '🌿')}</div>
+                        <h3 class="text-base font-extrabold text-slate-900">${escHtml(pl.title || '')}</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">${escHtml(pl.desc || '')}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
         function openPublicShopScreenUI(farmData, isOwnerPreview = false, initialTab = 'HOME', presetGardenId = '') {
             publicShopFarmData = farmData || db;
             ensureFarmSchema(publicShopFarmData);
@@ -5435,7 +6445,11 @@
             screen.classList.remove('hidden');
 
             const isLoggedOwner = Boolean(currentUser);
+            const canUseCms = isLoggedOwner && getAllowedTabsForRole(currentUser.role).includes('cms');
             document.getElementById('owner-preview-topbar')?.classList.toggle('hidden', !isLoggedOwner);
+            document.getElementById('owner-cms-shortcut-btn')?.classList.toggle('hidden', !canUseCms);
+            document.getElementById('pub-home-posts-owner-btn')?.classList.toggle('hidden', !canUseCms);
+            document.getElementById('pub-posts-owner-add-btn')?.classList.toggle('hidden', !canUseCms);
             document.getElementById('shop-exit-preview-btn')?.classList.toggle('hidden', !isLoggedOwner);
             document.getElementById('pub-web-login-btn')?.classList.toggle('hidden', isLoggedOwner);
 
@@ -5529,9 +6543,11 @@
                 ].join('');
             }
 
+            renderPublicSiteConfig(publicShopFarmData);
             syncDiaryTypePillsFromSelect();
             renderPublicWebGardens();
             renderPublicWebDiary();
+            renderPublicWebPosts();
             renderPublicShopProducts();
             renderPublicHomeSections();
             if (hvs[0] || plots[0]) {
@@ -5687,6 +6703,16 @@
                         </div>
                     `;
                 }).join('') : '<div class="text-center text-slate-400 py-6 text-xs">Chưa có nhật ký công khai.</div>';
+            }
+
+            // 2B. 3 Bài viết & Câu chuyện Nhà vườn nổi bật trên Trang chủ
+            renderPublicSiteConfig(farmData);
+            const homePostsGrid = document.getElementById('pub-home-posts-grid');
+            if (homePostsGrid) {
+                const pubPosts = getSortedPublishedPosts(farmData).slice(0, 3);
+                homePostsGrid.innerHTML = pubPosts.length
+                    ? pubPosts.map(post => buildPublicPostCardHtml(post, farmData)).join('')
+                    : '<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-100 text-center text-xs text-slate-400">Nhà vườn đang cập nhật câu chuyện canh tác và thông báo mùa vụ mới.</div>';
             }
 
             // 3. Kệ Nông sản theo mùa trên Trang chủ
@@ -5947,9 +6973,12 @@
 
                                     ${photos.length ? `
                                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-                                            ${photos.map((ph, idx) => `
-                                                <img src="${ph}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" onclick="openLightbox('${ph}', '${escHtml(d.title)} (${fmtDate(d.date)})')" class="w-full h-32 rounded-2xl object-cover border border-slate-200 cursor-pointer hover:opacity-95 shadow-2xs" alt="Ảnh thực tế tại vườn ${idx + 1}">
-                                            `).join('')}
+                                            ${photos.map((ph, idx) => {
+                                                const rPh = resolveMediaSrc(ph);
+                                                return `
+                                                <img src="${escHtml(rPh)}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" onclick="openLightbox('${escHtml(rPh)}', '${escHtml(d.title)} (${fmtDate(d.date)})')" class="w-full h-32 rounded-2xl object-cover border border-slate-200 cursor-pointer hover:opacity-95 shadow-2xs" alt="Ảnh thực tế tại vườn ${idx + 1}">
+                                                `;
+                                            }).join('')}
                                         </div>
                                     ` : ''}
 
@@ -6316,6 +7345,21 @@
             event.target.value = '';
         }
 
+        function addOwnerSurveyPhotoByUrl() {
+            const inp = document.getElementById('osv-photo-url-input');
+            if (!inp) return;
+            const raw = inp.value.trim();
+            if (!raw) {
+                showToast('Vui lòng dán đường link ảnh hoặc link Google Drive!', 'amber');
+                return;
+            }
+            const norm = normalizeExternalImageUrl(raw);
+            ownerSurveyTempPhotos.push(norm);
+            inp.value = '';
+            renderOwnerSurveyPhotosPreview();
+            showToast(norm !== raw ? '🔗 Đã tự chuyển Link Google Drive & thêm ảnh khảo sát!' : '📷 Đã thêm ảnh khảo sát từ đường link!');
+        }
+
         function removeOwnerSurveyTempPhoto(idx) {
             ownerSurveyTempPhotos.splice(idx, 1);
             renderOwnerSurveyPhotosPreview();
@@ -6326,10 +7370,796 @@
             if (!box) return;
             box.innerHTML = ownerSurveyTempPhotos.map((ph, idx) => `
                 <div class="relative">
-                    <img src="${ph}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" class="w-16 h-16 rounded-xl object-cover border border-emerald-300">
+                    <img src="${escHtml(resolveMediaSrc(ph))}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" class="w-16 h-16 rounded-xl object-cover border border-emerald-300">
                     <button type="button" onclick="removeOwnerSurveyTempPhoto(${idx})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold">✕</button>
                 </div>
             `).join('');
+        }
+
+        // ================= CHUYÊN MỤC BÀI VIẾT & CÂU CHUYỆN NHÀ VƯỜN (PUBLIC + ADMIN CMS 0% CODE) =================
+        function getSortedPublishedPosts(farmData) {
+            const fData = farmData || publicShopFarmData || db;
+            return [...(fData.posts || [])]
+                .filter(p => p && p.status !== 'HIDDEN')
+                .sort((a, b) => (Number(Boolean(b.featured)) - Number(Boolean(a.featured))) || String(b.date || '').localeCompare(String(a.date || '')) || (Number(b.createdAtTs) || 0) - (Number(a.createdAtTs) || 0));
+        }
+
+        function getPostCategoryStyle(cat) {
+            if (cat === 'Thông báo Mùa vụ') return { icon: '🧺', cls: 'bg-amber-100 text-amber-900 border-amber-200' };
+            if (cat === 'Kỹ thuật Canh tác Sạch') return { icon: '🌿', cls: 'bg-emerald-100 text-emerald-900 border-emerald-200' };
+            if (cat === 'Khách thăm & Bao tiêu') return { icon: '🤝', cls: 'bg-sky-100 text-sky-900 border-sky-200' };
+            return { icon: '🌱', cls: 'bg-[#f1f8e9] text-[#2e7d32] border-[#4caf50]/30' };
+        }
+
+        function parsePostVideoInfo(rawUrl) {
+            const url = String(rawUrl || '').trim();
+            if (!url) return null;
+            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,15})/i);
+            if (ytMatch && ytMatch[1]) {
+                const vid = ytMatch[1];
+                return {
+                    platform: 'YOUTUBE',
+                    videoId: vid,
+                    embedUrl: `https://www.youtube.com/embed/${vid}?rel=0`,
+                    watchUrl: url,
+                    isShorts: /\/shorts\//i.test(url)
+                };
+            }
+            if (/tiktok\.com/i.test(url)) {
+                return { platform: 'TIKTOK', watchUrl: url, label: 'Xem Video Thực Tế Trên TikTok Nhà Vườn' };
+            }
+            if (/facebook\.com|fb\.watch/i.test(url)) {
+                return { platform: 'FACEBOOK', watchUrl: url, label: 'Xem Video Thực Tế Trên Facebook Gia Huy Farm' };
+            }
+            return { platform: 'EXTERNAL', watchUrl: url, label: 'Mở Xem Video Thực Tế Tại Vườn' };
+        }
+
+        function formatEditorialBodyHtml(rawContent) {
+            const lines = String(rawContent || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            if (!lines.length) return '<p class="text-slate-600">Đang cập nhật nội dung chi tiết.</p>';
+            return lines.map(line => {
+                if (/^[-•*]\s+/.test(line)) {
+                    return `<div class="flex items-start gap-2.5 pl-1"><span class="text-[#4caf50] font-extrabold mt-0.5">✓</span><p class="flex-1 text-slate-700 leading-relaxed">${escHtml(line.replace(/^[-•*]\s+/, ''))}</p></div>`;
+                }
+                return `<p class="text-slate-700 leading-relaxed">${escHtml(line)}</p>`;
+            }).join('');
+        }
+
+        function buildPublicPostCardHtml(post, farmData) {
+            const fData = farmData || publicShopFarmData || db;
+            const catMeta = getPostCategoryStyle(post.category);
+            const coverSrc = resolveMediaSrc(post.coverPhoto || 'assets/vietnam-coffee-farm.jpg');
+            const vInfo = parsePostVideoInfo(post.videoUrl);
+            const galCnt = Array.isArray(post.gallery) ? post.gallery.filter(Boolean).length : 0;
+            const linkedPlot = post.linkedPlotId ? (fData.plots || []).find(x => x.id === post.linkedPlotId) : null;
+            const linkedProd = post.linkedProductId ? (fData.products || []).find(x => x.id === post.linkedProductId) : null;
+
+            return `
+                <article onclick="openPublicPostReaderModal('${post.id}')" class="pub-card-lift cursor-pointer group bg-white rounded-3xl border border-slate-100 shadow-lg shadow-slate-200/45 overflow-hidden flex flex-col justify-between text-xs">
+                    <div>
+                        <div class="aspect-[16/10] relative overflow-hidden bg-slate-900">
+                            <img src="${escHtml(coverSrc)}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="${escHtml(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15 pointer-events-none"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full border font-extrabold text-[10.5px] shadow-sm ${catMeta.cls}">${catMeta.icon} ${escHtml(post.category || 'Câu chuyện Nhà vườn')}</span>
+                            ${post.featured ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] shadow-md">📌 Tiêu điểm</span>` : ''}
+                            <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-white text-[10.5px] font-bold">
+                                <span>📅 ${fmtDate(post.date)}</span>
+                                <div class="flex items-center gap-1.5">
+                                    ${vInfo ? `<span class="px-2 py-0.5 rounded-md bg-rose-600/90 text-white font-extrabold">▶ Video</span>` : ''}
+                                    ${galCnt > 0 ? `<span class="px-2 py-0.5 rounded-md bg-black/65 text-emerald-200">📷 ${galCnt + 1} ảnh</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="text-base font-extrabold text-slate-900 group-hover:text-[#2e7d32] transition leading-snug line-clamp-2">${escHtml(post.title)}</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed line-clamp-3">${escHtml(post.summary || post.content || '')}</p>
+                            ${(linkedPlot || linkedProd) ? `
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    ${linkedPlot ? `<span class="px-2.5 py-0.5 rounded-full bg-[#f1f8e9] text-[#2e7d32] font-bold text-[10.5px] truncate max-w-full">🌱 ${escHtml(linkedPlot.code)} — ${escHtml(linkedPlot.name)}</span>` : ''}
+                                    ${linkedProd ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-[#ec5b13] font-bold text-[10.5px] truncate max-w-full">🛍️ ${escHtml(linkedProd.name)}</span>` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-slate-500 truncate">✍️ ${escHtml(post.author || fData.profile?.rep || 'Gia Huy Farm')}</span>
+                        <span class="text-[#2e7d32] font-extrabold shrink-0 group-hover:translate-x-0.5 transition">Đọc chi tiết →</span>
+                    </div>
+                </article>
+            `;
+        }
+
+        function setPublicPostsCat(cat) {
+            publicPostsActiveCat = cat;
+            renderPublicWebPosts();
+        }
+
+        function renderPublicWebPosts() {
+            const farmData = publicShopFarmData || db;
+            const allPub = getSortedPublishedPosts(farmData);
+
+            const statsBox = document.getElementById('pub-posts-hero-stats');
+            if (statsBox) {
+                const featCnt = allPub.filter(p => p.featured).length;
+                const videoCnt = allPub.filter(p => Boolean(p.videoUrl)).length;
+                const seasonCnt = allPub.filter(p => p.category === 'Thông báo Mùa vụ').length;
+                statsBox.innerHTML = `
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 min-w-[110px]">
+                        <div class="text-xl font-extrabold text-white">${allPub.length}</div>
+                        <div class="text-[11px] text-slate-300">Bài viết công khai</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 min-w-[110px]">
+                        <div class="text-xl font-extrabold text-[#a3e635]">${featCnt}</div>
+                        <div class="text-[11px] text-slate-300">Câu chuyện tiêu điểm</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 min-w-[110px]">
+                        <div class="text-xl font-extrabold text-amber-300">${seasonCnt}</div>
+                        <div class="text-[11px] text-slate-300">Bản tin mùa vụ</div>
+                    </div>
+                    ${videoCnt > 0 ? `
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 min-w-[110px]">
+                        <div class="text-xl font-extrabold text-[#86efac]">${videoCnt}</div>
+                        <div class="text-[11px] text-slate-300">Video thực địa</div>
+                    </div>` : ''}
+                `;
+            }
+
+            const catPills = document.getElementById('pub-posts-cat-pills');
+            if (catPills) {
+                const cats = ['ALL', ...POST_CATEGORIES];
+                catPills.innerHTML = cats.map(c => `
+                    <button type="button" onclick="setPublicPostsCat('${escHtml(c)}')" class="px-3.5 py-2 rounded-full font-extrabold transition ${
+                        publicPostsActiveCat === c
+                            ? 'bg-[#4caf50] text-white shadow-md shadow-[#4caf50]/25'
+                            : 'bg-white border border-slate-200 text-slate-700 hover:border-[#4caf50] hover:text-[#2e7d32]'
+                    }">${c === 'ALL' ? '📚 Tất cả bài viết' : `${getPostCategoryStyle(c).icon} ${escHtml(c)}`}</button>
+                `).join('');
+            }
+
+            const q = (document.getElementById('pub-posts-search')?.value || '').trim().toLowerCase();
+            const filtered = allPub.filter(p => {
+                if (publicPostsActiveCat !== 'ALL' && p.category !== publicPostsActiveCat) return false;
+                if (q && !`${p.title} ${p.summary || ''} ${p.content || ''} ${p.category || ''} ${p.author || ''}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const spotlightEl = document.getElementById('pub-posts-spotlight');
+            if (spotlightEl) {
+                const lead = (!q && publicPostsActiveCat === 'ALL') ? (filtered.find(p => p.featured) || filtered[0]) : null;
+                if (lead && filtered.length >= 2) {
+                    const coverSrc = resolveMediaSrc(lead.coverPhoto || 'assets/vietnam-coffee-farm.jpg');
+                    const catMeta = getPostCategoryStyle(lead.category);
+                    spotlightEl.classList.remove('hidden');
+                    spotlightEl.innerHTML = `
+                        <div onclick="openPublicPostReaderModal('${lead.id}')" class="pub-card-lift cursor-pointer bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                            <div class="lg:col-span-7 aspect-[16/10] lg:aspect-auto relative bg-slate-900 min-h-[240px]">
+                                <img src="${escHtml(coverSrc)}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="${escHtml(lead.title)}" class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[11px] shadow-md">📌 Bài viết Tiêu điểm Nhà vườn</span>
+                            </div>
+                            <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-4 text-xs">
+                                <div class="space-y-3">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="px-3 py-1 rounded-full border font-extrabold text-[11px] ${catMeta.cls}">${catMeta.icon} ${escHtml(lead.category)}</span>
+                                        <span class="text-slate-400 font-bold">📅 ${fmtDate(lead.date)}</span>
+                                    </div>
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">${escHtml(lead.title)}</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-4">${escHtml(lead.summary || lead.content || '')}</p>
+                                </div>
+                                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <span class="text-slate-500 font-semibold">✍️ ${escHtml(lead.author || 'Gia Huy Farm')}</span>
+                                    <span class="px-4 py-2 rounded-xl bg-[#4caf50] text-white font-extrabold">Đọc toàn bộ câu chuyện →</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    spotlightEl.classList.add('hidden');
+                    spotlightEl.innerHTML = '';
+                }
+            }
+
+            const grid = document.getElementById('pub-posts-grid');
+            if (!grid) return;
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-12 rounded-3xl border border-slate-100 text-center space-y-2 text-xs text-slate-500">
+                    <div class="text-3xl">📰</div>
+                    <div class="font-extrabold text-slate-800 text-sm">Chưa có bài viết nào khớp với bộ lọc hiện tại</div>
+                    <button type="button" onclick="document.getElementById('pub-posts-search').value=''; setPublicPostsCat('ALL')" class="px-4 py-2 rounded-xl bg-[#4caf50] text-white font-bold">↻ Xem tất cả bài viết</button>
+                </div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(post => buildPublicPostCardHtml(post, farmData)).join('');
+        }
+
+        function buildPostShareUrl(postId) {
+            const syncId = (publicPortalContext?.syncId || localStorage.getItem(SYNC_KEY_STORAGE) || DEFAULT_SYNC_ID).trim();
+            const fId = publicPortalContext?.farmId || multiStore.activeFarmId || 'FARM1';
+            return `${buildBasePublicUrl()}?post=${encodeURIComponent(postId)}&farm=${encodeURIComponent(fId)}&sync=${encodeURIComponent(syncId)}`;
+        }
+
+        function copyPostShareUrl(postId) {
+            const url = buildPostShareUrl(postId);
+            navigator.clipboard?.writeText(url);
+            showToast('📋 Đã sao chép Link bài viết trực tiếp để gửi Zalo / Facebook!');
+        }
+
+        function openPublicPostReaderModal(postId, customFarmData = null) {
+            const fData = customFarmData || publicShopFarmData || db;
+            const post = (fData.posts || []).find(p => p.id === postId);
+            if (!post) return false;
+
+            const catMeta = getPostCategoryStyle(post.category);
+            const coverSrc = resolveMediaSrc(post.coverPhoto || 'assets/vietnam-coffee-farm.jpg');
+            const gallery = (Array.isArray(post.gallery) ? post.gallery : []).map(x => resolveMediaSrc(x, '')).filter(Boolean);
+            const vInfo = parsePostVideoInfo(post.videoUrl);
+            const linkedPlot = post.linkedPlotId ? (fData.plots || []).find(x => x.id === post.linkedPlotId) : null;
+            const linkedProd = post.linkedProductId ? (fData.products || []).find(x => x.id === post.linkedProductId) : null;
+
+            const hdCat = document.getElementById('pub-post-reader-cat');
+            if (hdCat) hdCat.textContent = `${catMeta.icon} ${(post.category || 'CÂU CHUYỆN NHÀ VƯỜN').toUpperCase()} • ${fData.profile?.name || 'GIA HUY FARM'}`;
+            const hdTitle = document.getElementById('pub-post-reader-header-title');
+            if (hdTitle) hdTitle.textContent = post.title || 'Bài viết Gia Huy Farm';
+
+            const shareBtn = document.getElementById('pub-post-reader-share-btn');
+            if (shareBtn) shareBtn.onclick = () => copyPostShareUrl(post.id);
+
+            const editBtn = document.getElementById('pub-post-reader-edit-btn');
+            if (editBtn) {
+                const canEdit = Boolean(currentUser) && getAllowedTabsForRole(currentUser.role).includes('cms');
+                editBtn.classList.toggle('hidden', !canEdit);
+                editBtn.onclick = () => {
+                    closeModal('pub-post-reader-modal');
+                    document.getElementById('public-shop-screen')?.classList.add('hidden');
+                    switchTab('cms');
+                    openPostModal(post.id);
+                };
+            }
+
+            let videoHtml = '';
+            if (vInfo) {
+                if (vInfo.platform === 'YOUTUBE') {
+                    videoHtml = `
+                        <div class="space-y-2">
+                            <div class="font-extrabold text-slate-900 text-sm flex items-center justify-between gap-2">
+                                <span>🎬 Video Thực Địa Tại Vườn</span>
+                                <a href="${escHtml(vInfo.watchUrl)}" target="_blank" rel="noopener" class="text-xs text-[#2e7d32] hover:underline">Mở trên YouTube ↗</a>
+                            </div>
+                            <div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-950 shadow-lg border border-slate-200">
+                                <iframe src="${escHtml(vInfo.embedUrl)}" title="${escHtml(post.title)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const pIcon = vInfo.platform === 'TIKTOK' ? '🎵' : vInfo.platform === 'FACEBOOK' ? '📘' : '🎬';
+                    videoHtml = `
+                        <div class="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-[#133a26] to-slate-900 text-white flex flex-wrap items-center justify-between gap-4 shadow-lg">
+                            <div class="space-y-1">
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#86efac]">${pIcon} VIDEO THỰC TẾ TỪ NHÀ VƯỜN</div>
+                                <div class="text-sm sm:text-base font-extrabold">${escHtml(vInfo.label)}</div>
+                                <div class="text-[11px] text-slate-300 truncate max-w-md">${escHtml(vInfo.watchUrl)}</div>
+                            </div>
+                            <a href="${escHtml(vInfo.watchUrl)}" target="_blank" rel="noopener" class="px-5 py-3 rounded-2xl bg-[#4caf50] hover:bg-[#2e7d32] text-white font-extrabold text-xs shadow-md inline-flex items-center gap-2 shrink-0 transition">
+                                <span>▶</span><span>Mở Xem Video Ngay ↗</span>
+                            </a>
+                        </div>
+                    `;
+                }
+            }
+
+            let ctaHtml = '';
+            if (linkedPlot || linkedProd) {
+                ctaHtml = `
+                    <div class="grid grid-cols-1 ${linkedPlot && linkedProd ? 'md:grid-cols-2' : ''} gap-4 pt-2">
+                        ${linkedPlot ? `
+                            <div class="p-4 sm:p-5 rounded-2xl bg-[#f1f8e9] border border-[#4caf50]/35 flex flex-col justify-between gap-3">
+                                <div class="space-y-1">
+                                    <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#2e7d32]">🌱 KHU VƯỜN LIÊN QUAN TRONG BÀI</div>
+                                    <div class="text-sm sm:text-base font-extrabold text-slate-900">${escHtml(linkedPlot.code)} — ${escHtml(linkedPlot.name)}</div>
+                                    <div class="text-xs text-slate-600">Giống: <b>${escHtml(linkedPlot.variety || '')}</b> • Quy mô: <b>${(Number(linkedPlot.area) || 0).toLocaleString('vi-VN')} m²</b></div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="closeModal('pub-post-reader-modal'); openPlotSurveyDetailModal('${linkedPlot.id}')" class="px-3.5 py-2 rounded-xl bg-[#4caf50] hover:bg-[#2e7d32] text-white font-extrabold">🔍 Xem Khảo sát Vườn</button>
+                                    <button type="button" onclick="closeModal('pub-post-reader-modal'); selectPublicGardenDiary('${linkedPlot.id}')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-[#4caf50]/40 text-[#2e7d32] font-extrabold">📔 Xem Nhật ký Lô này</button>
+                                </div>
+                            </div>
+                        ` : ''}
+                        ${linkedProd ? `
+                            <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 flex flex-col justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <img src="${escHtml(getProductVisualSrc(linkedProd, fData))}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="${escHtml(linkedProd.name)}" class="w-16 h-16 rounded-2xl object-cover border border-amber-200 shrink-0">
+                                    <div class="min-w-0">
+                                        <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#ec5b13]">🛍️ NÔNG SẢN ĐANG MỞ ĐẶT TẠI VƯỜN</div>
+                                        <div class="text-sm font-extrabold text-slate-900 truncate">${escHtml(linkedProd.name)}</div>
+                                        <div class="text-sm font-extrabold text-[#ec5b13] mt-0.5">${fmtMoney(linkedProd.price)} <span class="text-[11px] font-semibold text-slate-500">/ ${escHtml(linkedProd.unit)}</span></div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="changePublicCartQty('${linkedProd.id}', 1); closeModal('pub-post-reader-modal'); switchPublicWebTab('SHOP'); showToast('🛒 Đã thêm nông sản vào giỏ hàng!')" class="px-4 py-2 rounded-xl bg-[#4caf50] hover:bg-[#2e7d32] text-white font-extrabold shadow-2xs">🛒 + Chọn mua ngay</button>
+                                    <button type="button" onclick="closeModal('pub-post-reader-modal'); switchPublicWebTab('SHOP')" class="px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-slate-800 font-bold">Mở Kệ nông sản →</button>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            const shareUrl = buildPostShareUrl(post.id);
+            document.getElementById('pub-post-reader-body').innerHTML = `
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <div class="aspect-[16/9] rounded-3xl overflow-hidden bg-slate-900 shadow-lg border border-slate-200 relative">
+                        <img src="${escHtml(coverSrc)}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" onclick="openLightbox('${escHtml(coverSrc)}', '${escHtml(post.title)}')" alt="${escHtml(post.title)}" class="w-full h-full object-cover cursor-pointer">
+                        <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/65 text-white font-bold text-[10.5px]">🔍 Bấm ảnh để phóng to</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="px-3 py-1 rounded-full border font-extrabold ${catMeta.cls}">${catMeta.icon} ${escHtml(post.category || 'Câu chuyện Nhà vườn')}</span>
+                            ${post.featured ? `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-extrabold">📌 Bài viết Tiêu điểm</span>` : ''}
+                            <span class="text-slate-500 font-bold">📅 ${fmtDate(post.date)}</span>
+                            <span class="text-slate-400">•</span>
+                            <span class="text-slate-600 font-semibold">✍️ ${escHtml(post.author || fData.profile?.rep || 'Gia Huy Farm')}</span>
+                        </div>
+                        <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 leading-tight tracking-tight">${escHtml(post.title)}</h1>
+                        ${post.summary ? `
+                            <div class="p-4 rounded-2xl bg-[#f1f8e9]/80 border-l-4 border-[#4caf50] text-slate-800 font-semibold text-xs sm:text-sm leading-relaxed">
+                                ${escHtml(post.summary)}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    ${videoHtml}
+
+                    <div class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-slate-700 bg-white p-5 sm:p-7 rounded-3xl border border-slate-100 shadow-2xs">
+                        ${formatEditorialBodyHtml(post.content)}
+                    </div>
+
+                    ${gallery.length ? `
+                        <div class="space-y-2.5">
+                            <div class="font-extrabold text-slate-900 text-sm">📷 Hình Ảnh Thực Tế Tại Vườn (${gallery.length} ảnh — bấm để xem lớn)</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                ${gallery.map((gSrc, idx) => `
+                                    <div onclick="openLightbox('${escHtml(gSrc)}', '${escHtml(post.title)} — Ảnh ${idx + 1}')" class="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 cursor-pointer group">
+                                        <img src="${escHtml(gSrc)}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="Ảnh thực tế ${idx + 1}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${ctaHtml}
+
+                    <div class="p-4 rounded-2xl bg-slate-100/90 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0 flex-1">
+                            <div class="font-bold text-slate-700">🔗 Link chia sẻ trực tiếp bài viết này:</div>
+                            <div class="font-mono text-[11px] text-slate-500 truncate">${escHtml(shareUrl)}</div>
+                        </div>
+                        <button type="button" onclick="copyPostShareUrl('${post.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold shrink-0">📋 Sao chép Link</button>
+                    </div>
+                </div>
+            `;
+            openModal('pub-post-reader-modal');
+            return true;
+        }
+
+        // ================= QUẢN TRỊ GIAO DIỆN TRANG CHỦ & BÀI VIẾT TRONG ADMIN (TAB CMS) =================
+        function openCmsFromPublicPreview() {
+            if (!currentUser) {
+                openOwnerLoginFromPublicWeb();
+                return;
+            }
+            const targetSub = currentPublicWebTab === 'POSTS' ? 'POSTS' : 'ALL';
+            document.getElementById('public-shop-screen')?.classList.add('hidden');
+            switchTab('cms');
+            switchCmsSubtab(targetSub);
+        }
+
+        function openPostModalFromPublic() {
+            if (!currentUser) {
+                openOwnerLoginFromPublicWeb();
+                return;
+            }
+            document.getElementById('public-shop-screen')?.classList.add('hidden');
+            switchTab('cms');
+            openPostModal('');
+        }
+
+        function switchCmsSubtab(mode = 'ALL') {
+            currentCmsSubtab = ['ALL', 'HOMEPAGE', 'POSTS'].includes(mode) ? mode : 'ALL';
+            ['ALL', 'HOMEPAGE', 'POSTS'].forEach(k => {
+                const btn = document.getElementById('cms-subtab-' + k);
+                if (btn) {
+                    btn.className = currentCmsSubtab === k
+                        ? 'px-3.5 py-1.5 rounded-lg bg-white text-emerald-700 shadow-2xs font-bold'
+                        : 'px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-bold';
+                }
+            });
+            document.getElementById('cms-pane-homepage')?.classList.toggle('hidden', currentCmsSubtab === 'POSTS');
+            document.getElementById('cms-pane-posts')?.classList.toggle('hidden', currentCmsSubtab === 'HOMEPAGE');
+        }
+
+        function populateCmsSiteConfigForm(force = false) {
+            const form = document.getElementById('cms-site-config-form');
+            if (!form) return;
+            if (!force && form.contains(document.activeElement)) return;
+            ensureFarmSchema(db);
+            const cfg = db.siteConfig || createDefaultSiteConfig();
+
+            const setVal = (id, v) => {
+                const el = document.getElementById(id);
+                if (el) el.value = v ?? '';
+            };
+            setVal('cms-hero-eyebrow', cfg.heroEyebrow);
+            setVal('cms-hero-title', cfg.heroTitle);
+            setVal('cms-hero-highlight', cfg.heroHighlight);
+            setVal('cms-hero-subtitle', cfg.heroSubtitle);
+            setVal('cms-hero-loc-badge', cfg.heroLocationBadge);
+            setVal('cms-hero-caption-tag', cfg.heroCaptionTag);
+            setVal('cms-hero-caption', cfg.heroCaption);
+
+            cmsHeroMainPhotoDraft = cfg.heroMainPhoto || 'assets/vietnam-coffee-farm.jpg';
+            const mainPrev = document.getElementById('cms-hero-main-preview');
+            if (mainPrev) mainPrev.src = resolveMediaSrc(cmsHeroMainPhotoDraft);
+            const mainUrlInp = document.getElementById('cms-hero-main-url');
+            if (mainUrlInp) {
+                mainUrlInp.value = (!cmsHeroMainPhotoDraft.startsWith('data:image/') && !cmsHeroMainPhotoDraft.startsWith(MEDIA_REF_PREFIX)) ? cmsHeroMainPhotoDraft : '';
+            }
+
+            (cfg.heroCards || []).slice(0, 3).forEach((c, idx) => {
+                cmsHeroCardPhotosDraft[idx] = c.photo || 'assets/vietnam-coffee-farm.jpg';
+                setVal(`cms-hcard-label-${idx}`, c.label);
+                const prev = document.getElementById(`cms-hcard-prev-${idx}`);
+                if (prev) prev.src = resolveMediaSrc(cmsHeroCardPhotosDraft[idx]);
+                const uInp = document.getElementById(`cms-hcard-url-${idx}`);
+                if (uInp) {
+                    uInp.value = (!cmsHeroCardPhotosDraft[idx].startsWith('data:image/') && !cmsHeroCardPhotosDraft[idx].startsWith(MEDIA_REF_PREFIX)) ? cmsHeroCardPhotosDraft[idx] : '';
+                }
+            });
+
+            setVal('cms-pillars-eyebrow', cfg.pillarsEyebrow);
+            setVal('cms-pillars-heading', cfg.pillarsHeading);
+            setVal('cms-pillars-subtitle', cfg.pillarsSubtitle);
+            (cfg.pillars || []).slice(0, 4).forEach((p, idx) => {
+                setVal(`cms-pillar-icon-${idx}`, p.icon);
+                setVal(`cms-pillar-title-${idx}`, p.title);
+                setVal(`cms-pillar-desc-${idx}`, p.desc);
+            });
+        }
+
+        function handleCmsHeroMainUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                compressImage(e.target.result, 1100, 0.76, dataUrl => {
+                    cmsHeroMainPhotoDraft = dataUrl;
+                    const uInp = document.getElementById('cms-hero-main-url');
+                    if (uInp) uInp.value = '';
+                    const prev = document.getElementById('cms-hero-main-preview');
+                    if (prev) prev.src = dataUrl;
+                    showToast('📷 Đã nạp ảnh chính Banner (Bấm Lưu Giao Diện để áp dụng)!');
+                });
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function handleCmsHeroMainUrlInput(rawVal) {
+            const norm = normalizeExternalImageUrl(rawVal);
+            const uInp = document.getElementById('cms-hero-main-url');
+            if (uInp && norm && norm !== rawVal.trim()) {
+                uInp.value = norm;
+                showToast('🔗 Đã tự chuyển Link Google Drive sang ảnh trực tiếp!');
+            }
+            cmsHeroMainPhotoDraft = norm || 'assets/vietnam-coffee-farm.jpg';
+            const prev = document.getElementById('cms-hero-main-preview');
+            if (prev) prev.src = resolveMediaSrc(cmsHeroMainPhotoDraft);
+        }
+
+        function handleCmsHeroCardUpload(event, idx) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                compressImage(e.target.result, 760, 0.75, dataUrl => {
+                    cmsHeroCardPhotosDraft[idx] = dataUrl;
+                    const uInp = document.getElementById(`cms-hcard-url-${idx}`);
+                    if (uInp) uInp.value = '';
+                    const prev = document.getElementById(`cms-hcard-prev-${idx}`);
+                    if (prev) prev.src = dataUrl;
+                });
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function handleCmsHeroCardUrlInput(idx, rawVal) {
+            const norm = normalizeExternalImageUrl(rawVal);
+            const uInp = document.getElementById(`cms-hcard-url-${idx}`);
+            if (uInp && norm && norm !== rawVal.trim()) {
+                uInp.value = norm;
+                showToast('🔗 Đã tự chuyển Link Google Drive sang ảnh trực tiếp!');
+            }
+            const defPhoto = createDefaultSiteConfig().heroCards[idx]?.photo || 'assets/vietnam-coffee-farm.jpg';
+            cmsHeroCardPhotosDraft[idx] = norm || defPhoto;
+            const prev = document.getElementById(`cms-hcard-prev-${idx}`);
+            if (prev) prev.src = resolveMediaSrc(cmsHeroCardPhotosDraft[idx]);
+        }
+
+        async function resetSiteConfigToDefault() {
+            await captureEmergencyVaultSnapshot('Trước khi Reset giao diện Trang chủ về mặc định', false);
+            db.siteConfig = createDefaultSiteConfig();
+            populateCmsSiteConfigForm(true);
+            saveDB(true);
+            showToast('↺ Đã khôi phục Giao diện Trang chủ & Banner về mặc định gốc!');
+        }
+
+        function renderCmsManage(forceForm = false) {
+            populateCmsSiteConfigForm(forceForm);
+            renderCmsPostsManage();
+        }
+
+        function renderCmsPostsManage() {
+            ensureFarmSchema(db);
+            const all = [...(db.posts || [])].sort((a, b) =>
+                (Number(Boolean(b.featured)) - Number(Boolean(a.featured))) ||
+                String(b.date || '').localeCompare(String(a.date || '')) ||
+                (Number(b.createdAtTs) || 0) - (Number(a.createdAtTs) || 0)
+            );
+            const pubCnt = all.filter(p => p.status !== 'HIDDEN').length;
+            const featCnt = all.filter(p => p.featured).length;
+            const vidCnt = all.filter(p => Boolean(p.videoUrl)).length;
+
+            const kpiBar = document.getElementById('cms-posts-kpi-bar');
+            if (kpiBar) {
+                kpiBar.innerHTML = `
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 flex justify-between items-center"><span class="text-slate-500">Tổng số bài viết:</span><b class="text-slate-900 text-sm">${all.length} bài</b></div>
+                    <div class="bg-emerald-50/60 p-3 rounded-2xl border border-emerald-200 flex justify-between items-center"><span class="text-emerald-800">Đang hiển thị Web:</span><b class="text-emerald-700 text-sm">${pubCnt} bài</b></div>
+                    <div class="bg-amber-50/70 p-3 rounded-2xl border border-amber-200 flex justify-between items-center"><span class="text-amber-900">Ghim tiêu điểm:</span><b class="text-amber-700 text-sm">${featCnt} bài</b></div>
+                    <div class="bg-sky-50/70 p-3 rounded-2xl border border-sky-200 flex justify-between items-center"><span class="text-sky-900">Có gắn Video:</span><b class="text-sky-700 text-sm">${vidCnt} bài</b></div>
+                `;
+            }
+
+            const fCat = document.getElementById('cms-posts-cat-filter')?.value || 'ALL';
+            const fSt = document.getElementById('cms-posts-status-filter')?.value || 'ALL';
+            const q = (document.getElementById('cms-posts-search')?.value || '').trim().toLowerCase();
+
+            const filtered = all.filter(p => {
+                if (fCat !== 'ALL' && p.category !== fCat) return false;
+                if (fSt === 'PUBLISHED' && p.status === 'HIDDEN') return false;
+                if (fSt === 'HIDDEN' && p.status !== 'HIDDEN') return false;
+                if (q && !`${p.title} ${p.summary || ''} ${p.content || ''} ${p.author || ''}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const listEl = document.getElementById('cms-posts-list');
+            if (!listEl) return;
+            if (!filtered.length) {
+                listEl.innerHTML = '<div class="col-span-full bg-slate-50 p-10 rounded-2xl border border-dashed border-slate-300 text-center text-slate-500">Chưa có bài viết nào trong bộ lọc này. Hãy bấm <b>"✍️ + Viết Bài Mới"</b> để chia sẻ câu chuyện nhà vườn!</div>';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(p => {
+                const catMeta = getPostCategoryStyle(p.category);
+                const coverSrc = resolveMediaSrc(p.coverPhoto || 'assets/vietnam-coffee-farm.jpg');
+                const isHidden = p.status === 'HIDDEN';
+                const vInfo = parsePostVideoInfo(p.videoUrl);
+                return `
+                    <div class="bg-white rounded-2xl border ${isHidden ? 'border-slate-200 opacity-80' : 'border-slate-200 hover:border-emerald-400'} overflow-hidden shadow-2xs flex flex-col justify-between transition">
+                        <div>
+                            <div class="h-36 relative bg-slate-900">
+                                <img src="${escHtml(coverSrc)}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" alt="${escHtml(p.title)}" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
+                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full border font-bold text-[10px] ${catMeta.cls}">${catMeta.icon} ${escHtml(p.category)}</span>
+                                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full font-bold text-[10px] ${isHidden ? 'bg-slate-800 text-slate-200' : 'bg-emerald-500 text-white'}">${isHidden ? '⚪ Đang ẩn' : '🟢 Công khai'}</span>
+                                <div class="absolute bottom-2 left-2.5 right-2.5 flex justify-between items-center text-[10.5px] text-white font-bold">
+                                    <span>📅 ${fmtDate(p.date)}</span>
+                                    <div class="flex gap-1">
+                                        ${p.featured ? `<span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold">📌 Ghim</span>` : ''}
+                                        ${vInfo ? `<span class="px-2 py-0.5 rounded bg-rose-600 text-white">🎬 Video</span>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-3.5 space-y-1.5">
+                                <h4 class="font-bold text-slate-900 text-sm line-clamp-2">${escHtml(p.title)}</h4>
+                                <p class="text-[11px] text-slate-500 line-clamp-2">${escHtml(p.summary || p.content || '')}</p>
+                            </div>
+                        </div>
+                        <div class="px-3.5 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+                            <div class="flex gap-1">
+                                <button type="button" onclick="togglePostFeatured('${p.id}')" class="px-2 py-1 rounded-lg border ${p.featured ? 'bg-amber-100 border-amber-300 text-amber-900' : 'bg-white border-slate-200 text-slate-600'} font-bold" title="Ghim hoặc bỏ ghim tiêu điểm">${p.featured ? '📌 Đã ghim' : '📍 Ghim'}</button>
+                                <button type="button" onclick="togglePostStatus('${p.id}')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold" title="Đổi Công khai / Tạm ẩn">${isHidden ? '🟢 Hiện' : '⚪ Ẩn'}</button>
+                            </div>
+                            <div class="flex gap-1">
+                                <button type="button" onclick="previewPublicWeb('POSTS'); openPublicPostReaderModal('${p.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-bold" title="Mở xem thử bài viết">👁</button>
+                                <button type="button" onclick="copyPostShareUrl('${p.id}')" class="px-2 py-1 rounded-lg bg-sky-50 text-sky-800 font-bold" title="Sao chép Link trực tiếp">🔗</button>
+                                <button type="button" onclick="openPostModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-slate-900 font-bold">✎ Sửa</button>
+                                <button type="button" onclick="deletePost('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold" title="Xóa bài viết">🗑</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updatePostVideoHint(rawVal) {
+            const hint = document.getElementById('post-video-hint');
+            if (!hint) return;
+            const info = parsePostVideoInfo(rawVal);
+            if (!info) {
+                hint.textContent = 'YouTube (watch / youtu.be / shorts) sẽ tự động nhúng khung phát trực tiếp trong bài.';
+                hint.className = 'text-[11px] text-slate-500';
+                return;
+            }
+            if (info.platform === 'YOUTUBE') {
+                hint.textContent = `✅ Đã nhận diện Video YouTube (ID: ${info.videoId}) — Tự động nhúng trình phát trực tiếp!`;
+                hint.className = 'text-[11px] text-emerald-700 font-bold';
+            } else {
+                hint.textContent = `✅ Đã nhận diện ${info.platform} — Sẽ hiển thị thẻ mở xem video nổi bật trong bài!`;
+                hint.className = 'text-[11px] text-sky-700 font-bold';
+            }
+        }
+
+        function renderPostGalleryPreviewUI() {
+            const box = document.getElementById('post-gallery-preview');
+            if (!box) return;
+            box.innerHTML = currentPostGallery.map((ph, idx) => `
+                <div class="relative">
+                    <img src="${escHtml(resolveMediaSrc(ph))}" onerror="this.onerror=null;this.src=GHF_FALLBACK_IMG" class="w-14 h-14 rounded-xl object-cover border border-slate-300">
+                    <button type="button" onclick="removePostGalleryPhoto(${idx})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function removePostGalleryPhoto(idx) {
+            currentPostGallery.splice(idx, 1);
+            renderPostGalleryPreviewUI();
+        }
+
+        function handlePostCoverUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                compressImage(e.target.result, 1024, 0.76, dataUrl => {
+                    currentPostCoverPhoto = dataUrl;
+                    const uInp = document.getElementById('post-cover-url');
+                    if (uInp) uInp.value = '';
+                    const prev = document.getElementById('post-cover-preview');
+                    if (prev) prev.src = dataUrl;
+                });
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function handlePostCoverUrlInput(rawVal) {
+            const norm = normalizeExternalImageUrl(rawVal);
+            const uInp = document.getElementById('post-cover-url');
+            if (uInp && norm && norm !== rawVal.trim()) {
+                uInp.value = norm;
+                showToast('🔗 Đã tự chuyển Link Google Drive sang ảnh hiển thị trực tiếp!');
+            }
+            currentPostCoverPhoto = norm || 'assets/vietnam-coffee-farm.jpg';
+            const prev = document.getElementById('post-cover-preview');
+            if (prev) prev.src = resolveMediaSrc(currentPostCoverPhoto);
+        }
+
+        function handlePostGalleryUpload(event) {
+            const files = Array.from(event.target.files || []);
+            files.slice(0, 6).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    compressImage(e.target.result, 960, 0.75, dataUrl => {
+                        currentPostGallery.push(dataUrl);
+                        renderPostGalleryPreviewUI();
+                    });
+                };
+                reader.readAsDataURL(file);
+            });
+            event.target.value = '';
+        }
+
+        function addPostGalleryByUrl() {
+            const inp = document.getElementById('post-gallery-url-input');
+            if (!inp) return;
+            const raw = inp.value.trim();
+            if (!raw) {
+                showToast('Vui lòng dán đường link ảnh hoặc link Google Drive!', 'amber');
+                return;
+            }
+            const norm = normalizeExternalImageUrl(raw);
+            currentPostGallery.push(norm);
+            inp.value = '';
+            renderPostGalleryPreviewUI();
+            showToast(norm !== raw ? '🔗 Đã chuyển Link Google Drive & thêm vào album bài viết!' : '📷 Đã thêm ảnh vào thư viện bài viết!');
+        }
+
+        function openPostModal(id = '') {
+            ensureFarmSchema(db);
+            const form = document.getElementById('post-form');
+            if (!form) return;
+            form.reset();
+            document.getElementById('post-id').value = id;
+            document.getElementById('post-date').value = today;
+            document.getElementById('post-author').value = currentUser ? currentUser.fullName : (db.profile?.rep || 'Phạm Xuân Bách — Gia Huy Farm');
+            document.getElementById('post-status').value = 'PUBLISHED';
+            document.getElementById('post-featured').checked = false;
+
+            currentPostCoverPhoto = 'assets/vietnam-coffee-farm.jpg';
+            currentPostGallery = [];
+            document.getElementById('post-cover-url').value = '';
+            document.getElementById('post-gallery-url-input').value = '';
+            document.getElementById('post-video-url').value = '';
+            updatePostVideoHint('');
+
+            const plotSel = document.getElementById('post-linked-plot');
+            if (plotSel) {
+                plotSel.innerHTML = '<option value="">-- Không liên kết khu vườn cụ thể --</option>' +
+                    (db.plots || []).map(pl => `<option value="${pl.id}">🌱 ${escHtml(pl.code)} — ${escHtml(pl.name)}</option>`).join('');
+            }
+            const prodSel = document.getElementById('post-linked-product');
+            if (prodSel) {
+                prodSel.innerHTML = '<option value="">-- Không liên kết sản phẩm cụ thể --</option>' +
+                    (db.products || []).map(pr => `<option value="${pr.id}">🛍️ ${escHtml(pr.name)} (${fmtMoney(pr.price)}/${escHtml(pr.unit)})</option>`).join('');
+            }
+
+            if (id) {
+                const p = (db.posts || []).find(x => x.id === id);
+                if (p) {
+                    document.getElementById('post-modal-title').textContent = '✎ Chỉnh Sửa Bài Viết & Câu Chuyện Nhà Vườn';
+                    document.getElementById('post-title').value = p.title || '';
+                    document.getElementById('post-category').value = POST_CATEGORIES.includes(p.category) ? p.category : POST_CATEGORIES[0];
+                    document.getElementById('post-date').value = p.date || today;
+                    document.getElementById('post-author').value = p.author || '';
+                    document.getElementById('post-status').value = p.status || 'PUBLISHED';
+                    document.getElementById('post-featured').checked = Boolean(p.featured);
+                    document.getElementById('post-summary').value = p.summary || '';
+                    document.getElementById('post-content').value = p.content || '';
+                    document.getElementById('post-video-url').value = p.videoUrl || '';
+                    updatePostVideoHint(p.videoUrl || '');
+                    if (plotSel) plotSel.value = p.linkedPlotId || '';
+                    if (prodSel) prodSel.value = p.linkedProductId || '';
+                    currentPostCoverPhoto = p.coverPhoto || 'assets/vietnam-coffee-farm.jpg';
+                    if (!currentPostCoverPhoto.startsWith('data:image/') && !currentPostCoverPhoto.startsWith(MEDIA_REF_PREFIX)) {
+                        document.getElementById('post-cover-url').value = currentPostCoverPhoto;
+                    }
+                    currentPostGallery = Array.isArray(p.gallery) ? [...p.gallery] : [];
+                }
+            } else {
+                document.getElementById('post-modal-title').textContent = '✍️ Đăng Bài Viết & Câu Chuyện Nhà Vườn Mới';
+            }
+
+            const prev = document.getElementById('post-cover-preview');
+            if (prev) prev.src = resolveMediaSrc(currentPostCoverPhoto);
+            renderPostGalleryPreviewUI();
+            openModal('post-modal');
+        }
+
+        function togglePostFeatured(postId) {
+            const p = (db.posts || []).find(x => x.id === postId);
+            if (!p) return;
+            p.featured = !p.featured;
+            saveDB(true);
+            showToast(p.featured ? '📌 Đã ghim bài viết lên Tiêu điểm & Trang chủ!' : 'Đã bỏ ghim bài viết.');
+        }
+
+        function togglePostStatus(postId) {
+            const p = (db.posts || []).find(x => x.id === postId);
+            if (!p) return;
+            p.status = p.status === 'HIDDEN' ? 'PUBLISHED' : 'HIDDEN';
+            saveDB(true);
+            showToast(p.status === 'HIDDEN' ? '⚪ Đã tạm ẩn bài viết khỏi Website!' : '🟢 Đã công khai bài viết lên Website!');
+        }
+
+        function deletePost(postId) {
+            const p = (db.posts || []).find(x => x.id === postId);
+            if (!p) return;
+            db.posts = (db.posts || []).filter(x => x.id !== postId);
+            if (!db.posts.length) db.samplePostsCleared = true;
+            saveDB(true);
+            showToast(`🗑 Đã xóa bài viết "${p.title}"!`);
         }
 
         function openAdminSurveyRequestsModal() {
@@ -7316,6 +9146,11 @@
                     hits.push(`<div onclick="closeModal('global-search-modal'); switchTab('harvest')" class="p-2.5 hover:bg-emerald-50 rounded-xl cursor-pointer flex justify-between"><span>🧺 <b>${escHtml(h.batchCode)} — ${escHtml(h.productName)}</b></span><span class="text-amber-700 font-bold">Mã QR →</span></div>`);
                 }
             });
+            (db.posts || []).forEach(pt => {
+                if (`${pt.title} ${pt.category || ''} ${pt.summary || ''}`.toLowerCase().includes(q)) {
+                    hits.push(`<div onclick="closeModal('global-search-modal'); switchTab('cms'); openPostModal('${pt.id}')" class="p-2.5 hover:bg-emerald-50 rounded-xl cursor-pointer flex justify-between"><span>📰 <b>${escHtml(pt.title)}</b> (${fmtDate(pt.date)})</span><span class="text-emerald-700 font-bold">Bài viết Web →</span></div>`);
+                }
+            });
             (db.orders || []).forEach(o => {
                 if (`${o.code} ${o.custName} ${o.custPhone || ''}`.toLowerCase().includes(q)) {
                     hits.push(`<div onclick="closeModal('global-search-modal'); switchTab('orders')" class="p-2.5 hover:bg-emerald-50 rounded-xl cursor-pointer flex justify-between"><span>🧾 <b>${escHtml(o.code)} — ${escHtml(o.custName)}</b> (${fmtMoney(o.total)})</span><span class="text-blue-700 font-bold">Đơn hàng →</span></div>`);
@@ -7325,7 +9160,7 @@
         }
 
         // ================= CẬP NHẬT TỔNG THỂ GIAO DIỆN =================
-        function refreshAllUI() {
+        function refreshAllUI(forceCmsForm = false) {
             ensureFarmSchema(db);
             document.getElementById('header-farm-name').textContent = db.profile.name || 'GIA HUY FARM';
             document.getElementById('header-farm-sub').textContent = `${db.profile.address || ''} • ĐT/Zalo: ${db.profile.phone || ''}`;
@@ -7342,6 +9177,7 @@
             renderPlots();
             renderHarvests();
             renderShopManage();
+            renderCmsManage(forceCmsForm);
             renderOrders();
             renderCustomers();
             renderSupplies();
@@ -7999,17 +9835,118 @@
             });
         });
 
-        // ================= ĐỊNH TUYẾN LINK CÔNG KHAI (WEBSITE NHẬT KÝ / QR TRUY XUẤT / SHOP) & KHỞI CHẠY =================
+        document.getElementById('cms-site-config-form').addEventListener('submit', e => {
+            e.preventDefault();
+            ensureFarmSchema(db);
+            const defCfg = createDefaultSiteConfig();
+            const mainUrlRaw = document.getElementById('cms-hero-main-url').value.trim();
+            if (mainUrlRaw) {
+                cmsHeroMainPhotoDraft = normalizeExternalImageUrl(mainUrlRaw);
+            }
+            const heroCards = [0, 1, 2].map(idx => {
+                const rawUrl = document.getElementById(`cms-hcard-url-${idx}`)?.value.trim() || '';
+                const photo = rawUrl ? normalizeExternalImageUrl(rawUrl) : (cmsHeroCardPhotosDraft[idx] || defCfg.heroCards[idx].photo);
+                return {
+                    label: document.getElementById(`cms-hcard-label-${idx}`)?.value.trim() || defCfg.heroCards[idx].label,
+                    photo
+                };
+            });
+            const pillars = [0, 1, 2, 3].map(idx => ({
+                icon: document.getElementById(`cms-pillar-icon-${idx}`)?.value.trim() || defCfg.pillars[idx].icon,
+                title: document.getElementById(`cms-pillar-title-${idx}`)?.value.trim() || defCfg.pillars[idx].title,
+                desc: document.getElementById(`cms-pillar-desc-${idx}`)?.value.trim() || defCfg.pillars[idx].desc
+            }));
+
+            db.siteConfig = {
+                heroEyebrow: document.getElementById('cms-hero-eyebrow').value.trim() || defCfg.heroEyebrow,
+                heroTitle: document.getElementById('cms-hero-title').value.trim() || defCfg.heroTitle,
+                heroHighlight: document.getElementById('cms-hero-highlight').value.trim(),
+                heroSubtitle: document.getElementById('cms-hero-subtitle').value.trim(),
+                heroMainPhoto: cmsHeroMainPhotoDraft || defCfg.heroMainPhoto,
+                heroLocationBadge: document.getElementById('cms-hero-loc-badge').value.trim() || defCfg.heroLocationBadge,
+                heroCaptionTag: document.getElementById('cms-hero-caption-tag').value.trim() || defCfg.heroCaptionTag,
+                heroCaption: document.getElementById('cms-hero-caption').value.trim() || defCfg.heroCaption,
+                heroCards,
+                pillarsEyebrow: document.getElementById('cms-pillars-eyebrow').value.trim() || defCfg.pillarsEyebrow,
+                pillarsHeading: document.getElementById('cms-pillars-heading').value.trim() || defCfg.pillarsHeading,
+                pillarsSubtitle: document.getElementById('cms-pillars-subtitle').value.trim(),
+                pillars
+            };
+            saveDB(true);
+            populateCmsSiteConfigForm(true);
+            showToast('🎨 Đã lưu Giao diện & Hình ảnh Trang chủ thành công!');
+        });
+
+        document.getElementById('post-form').addEventListener('submit', e => {
+            e.preventDefault();
+            ensureFarmSchema(db);
+            const id = document.getElementById('post-id').value;
+            const prevPost = id ? (db.posts || []).find(x => x.id === id) : null;
+            const rawCoverUrl = document.getElementById('post-cover-url').value.trim();
+            if (rawCoverUrl) {
+                currentPostCoverPhoto = normalizeExternalImageUrl(rawCoverUrl);
+            }
+            const pendingGalUrl = document.getElementById('post-gallery-url-input').value.trim();
+            if (pendingGalUrl) {
+                currentPostGallery.push(normalizeExternalImageUrl(pendingGalUrl));
+                document.getElementById('post-gallery-url-input').value = '';
+            }
+
+            const postObj = {
+                id: id || ('POST-' + Date.now()),
+                createdAtTs: prevPost?.createdAtTs || Date.now(),
+                title: document.getElementById('post-title').value.trim(),
+                category: document.getElementById('post-category').value,
+                date: document.getElementById('post-date').value || today,
+                author: document.getElementById('post-author').value.trim() || (db.profile?.rep || 'Gia Huy Farm'),
+                status: document.getElementById('post-status').value || 'PUBLISHED',
+                featured: document.getElementById('post-featured').checked,
+                summary: document.getElementById('post-summary').value.trim(),
+                content: document.getElementById('post-content').value.trim(),
+                coverPhoto: currentPostCoverPhoto || 'assets/vietnam-coffee-farm.jpg',
+                videoUrl: document.getElementById('post-video-url').value.trim(),
+                gallery: [...currentPostGallery],
+                linkedPlotId: document.getElementById('post-linked-plot').value || '',
+                linkedProductId: document.getElementById('post-linked-product').value || ''
+            };
+
+            if (id) {
+                const idx = db.posts.findIndex(x => x.id === id);
+                if (idx >= 0) db.posts[idx] = postObj;
+            } else {
+                db.posts.unshift(postObj);
+            }
+
+            closeModal('post-modal');
+            saveDB(true);
+            showToast('📰 Đã lưu & xuất bản bài viết lên Website Gia Huy Farm!');
+        });
+
+        // ================= ĐỊNH TUYẾN LINK CÔNG KHAI (WEBSITE NHẬT KÝ / QR TRUY XUẤT / BÀI VIẾT / SHOP) & KHỞI CHẠY =================
         function startPublicPortalFromCloud(mode, syncId, farmId, traceOrGardenId = '') {
             document.getElementById('login-screen').classList.add('hidden');
             publicPortalContext = { isPreview: false, syncId, farmId, traceBatchId: traceOrGardenId };
+            let deepLinkPostOpened = false;
 
             const localFarm = multiStore.farms?.[farmId] || db;
             const applyPortalView = (f) => {
-                if (mode === 'TRACE') renderTraceabilityPortalView(f, traceOrGardenId, false);
-                else if (mode === 'SHOP') openPublicShopScreenUI(f, false, 'SHOP', 'ALL');
-                else if (traceOrGardenId) openPublicShopScreenUI(f, false, 'DIARY', traceOrGardenId);
-                else openPublicShopScreenUI(f, false, 'HOME', 'ALL');
+                ensureFarmSchema(f);
+                if (mode === 'TRACE') {
+                    renderTraceabilityPortalView(f, traceOrGardenId, false);
+                } else if (mode === 'SHOP') {
+                    openPublicShopScreenUI(f, false, 'SHOP', 'ALL');
+                } else if (mode === 'POST') {
+                    openPublicShopScreenUI(f, false, 'POSTS', 'ALL');
+                    if (traceOrGardenId && (!deepLinkPostOpened || !document.getElementById('pub-post-reader-modal')?.classList.contains('hidden'))) {
+                        if (openPublicPostReaderModal(traceOrGardenId, f)) {
+                            deepLinkPostOpened = true;
+                        }
+                    }
+                } else if (traceOrGardenId) {
+                    openPublicShopScreenUI(f, false, 'DIARY', traceOrGardenId);
+                } else {
+                    openPublicShopScreenUI(f, false, 'HOME', 'ALL');
+                }
             };
             applyPortalView(localFarm);
 
@@ -8019,15 +9956,20 @@
             if (!firebase.apps.length) firebase.initializeApp(cfg);
             firestoreDb = firebase.firestore();
 
+            let portalPullSeq = 0;
             const tryLoad = (colName) => {
                 activeCloudCollection = colName;
                 const docId = getEffectiveDocId(syncId);
-                firestoreDb.collection(colName).doc(docId).onSnapshot(snap => {
+                firestoreDb.collection(colName).doc(docId).onSnapshot(async snap => {
+                    const mySeq = ++portalPullSeq;
                     if (!snap.exists || !snap.data()?.payload) return;
                     try {
                         const remote = JSON.parse(snap.data().payload);
+                        await hydrateStoreMediaRefs(remote, docId, colName);
+                        if (mySeq !== portalPullSeq) return;
                         const f = remote.farms?.[farmId] || Object.values(remote.farms || {})[0];
                         if (!f) return;
+                        ensureFarmSchema(f);
                         applyPortalView(f);
                     } catch (_) {}
                 }, () => {
@@ -8046,7 +9988,7 @@
                 e.preventDefault();
                 if (currentUser) openGlobalSearchModal();
             } else if (e.key === 'Escape') {
-                ['global-search-modal', 'lightbox-modal', 'share-qr-modal', 'reminder-modal', 'pub-plot-survey-modal', 'pub-survey-request-modal', 'pub-owner-survey-modal', 'admin-survey-requests-modal'].forEach(closeModal);
+                ['global-search-modal', 'lightbox-modal', 'share-qr-modal', 'reminder-modal', 'pub-plot-survey-modal', 'pub-post-reader-modal', 'post-modal', 'pub-survey-request-modal', 'pub-owner-survey-modal', 'admin-survey-requests-modal'].forEach(closeModal);
             }
         });
 
@@ -8055,6 +9997,7 @@
             const params = new URLSearchParams(window.location.search);
             const traceParam = params.get('trace');
             const shopParam = params.get('shop');
+            const postParam = params.get('post') || '';
             const webParam = params.get('web');
             const gardenParam = params.get('garden') || '';
             const adminParam = params.get('admin');
@@ -8063,6 +10006,10 @@
 
             if (traceParam) {
                 startPublicPortalFromCloud('TRACE', syncParam, farmParam, traceParam);
+                return;
+            }
+            if (postParam) {
+                startPublicPortalFromCloud('POST', syncParam, farmParam, postParam);
                 return;
             }
             if (shopParam === '1') {
@@ -8078,7 +10025,7 @@
             if (adminParam === '1' && !currentUser) {
                 openOwnerLoginFromPublicWeb();
             }
-            refreshAllUI();
+            refreshAllUI(true);
             initFirebaseCloudSync();
         })();
     </script>
